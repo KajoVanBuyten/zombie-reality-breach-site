@@ -10,7 +10,15 @@ Erfasst werden ausschließlich eingewilligte Sitzungen: Seitenaufrufe, interne N
 
 Quellen werden aus erlaubten UTM-Kennungen oder einer groben Referrer-Kategorie gewonnen. Die erste Quelle einer Sitzung bleibt erhalten. Keine vollständigen Referrer-URLs, Querystrings, IP-Adressen, Formulardaten, E-Mail-Adressen oder Spielkonten werden in der Analysedatenbank gespeichert. Kampagnenkennungen dürfen keine personenbezogenen Daten enthalten. Sprach-/Gerätekategorien können innerhalb einer Sitzung wechseln; entsprechende Teilmengen sind deshalb nicht immer addierbar.
 
-**Beta-Klicks sind keine bestätigten Beta-Beitritte.** Der fremde Meta-Kanal meldet Beitritte nicht an diese Website zurück. Spielaktivität kommt separat und nur aggregiert aus dem bestehenden Spiel-Telemetriesystem: meldende Installationen, erste Meldung/aktive Installation im Zeitraum und online in den letzten 150 Sekunden. Auch das sind keine eindeutigen Personen. Kein Abgleich mit Website-Sitzungen.
+**Beta-Klicks sind keine bestätigten Beta-Beitritte.** Der fremde Meta-Kanal meldet Beitritte nicht an diese Website zurück. Spielaktivität kommt separat aus dem bestehenden Spiel-Telemetriesystem, die Installationen nur aggregiert (einzelne Runden siehe unten): meldende Installationen, erste Meldung/aktive Installation im Zeitraum und online in den letzten 150 Sekunden. Auch das sind keine eindeutigen Personen. Kein Abgleich mit Website-Sitzungen.
+
+## Gespielte Runden (seit 25.11.2026)
+
+`/tracking` zeigt unter **Gespielte Runden** eine Zusammenfassung je Modus und die letzten 500 Rundenmeldungen des Zeitraums; beides steht auch im CSV-Export. Quelle ist die Spiel-Datenbank (`live_rounds`, `worker/live.ts`), nur lesend und ohne Abgleich mit Website-Sitzungen. Die Installations-ID erscheint auf sechs Zeichen gekürzt.
+
+- Neue Builds melden eine laufende Runde jede Minute (`open`) und ihr Ende (`over` alle am Boden, `left` verlassen, `restart`). Eine Runde ohne Meldung seit 150 Sekunden erscheint als abgebrochen.
+- Ältere Builds (bis 26111623) melden nur das Ende (`closed`); wurde das Spiel mitten in der Runde geschlossen, fehlt die Runde.
+- Development-Builds und eigene Testgeräte zählen mit. Koop-Runden zählen einmal (Gäste nicht), Zombies von allen Spielern.
 
 ## Kampagnenlinks ab jetzt verwenden
 
