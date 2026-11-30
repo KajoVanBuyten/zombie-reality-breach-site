@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/lib/i18n';
 import { analyticsChoice, analyticsEnabled, clearAnalyticsState, flush, privacySignal, setAnalyticsChoice, track } from '@/lib/analytics';
-import { META_BETA_URL } from '@/lib/site';
+import { META_BETA_URL, META_URL } from '@/lib/site';
 
 export default function Analytics() {
   const { pathname } = useLocation();
@@ -47,6 +47,7 @@ export default function Analytics() {
       if (!(element instanceof HTMLAnchorElement)) return;
       const url = new URL(element.href);
       if (element.href === META_BETA_URL) track('beta_click', placement);
+      else if (element.href === META_URL) track('store_click', placement);
       else if (url.protocol === 'mailto:') track('contact_click', placement);
       else if (element.hasAttribute('download') || /\.(zip|pdf|png|jpg|webp|svg)$/i.test(url.pathname)) track('download', placement);
       else if (url.origin !== location.origin && /^https?:$/.test(url.protocol)) track('outbound_click', placement);
@@ -80,8 +81,8 @@ export default function Analytics() {
     <button type="button" onClick={() => open(true)} className="fixed bottom-3 left-3 z-40 rounded border border-bone/30 bg-bg px-3 py-2 text-xs text-bone">{de ? 'Datenschutz-Einstellungen' : 'Privacy settings'}</button>
     {visible && <section aria-label={de ? 'Optionale Website-Analyse' : 'Optional website analytics'} className="fixed bottom-0 inset-x-0 z-50 border-t border-bone/30 bg-bg p-5 text-bone shadow-2xl">
       <div className="max-w-5xl mx-auto flex flex-col gap-4 sm:flex-row sm:items-center">
-        <div className="flex-1 text-sm"><h2 className="font-heading text-lg mb-2">{de ? 'Hilfst du uns, die Beta zu verbessern?' : 'Help us improve the beta?'}</h2>
-          <p>{de ? 'Mit deiner Zustimmung messen wir Besuche, Kampagnenquellen, Trailer-Nutzung und Klicks zum Beta-Zugang. Keine Werbepixel und kein Fingerprinting. Ohne Zustimmung bleibt die Website vollständig nutzbar.' : 'With your consent we measure visits, campaign sources, trailer engagement and clicks to beta access. No advertising pixels or fingerprinting. The website works fully without consent.'}</p>
+        <div className="flex-1 text-sm"><h2 className="font-heading text-lg mb-2">{de ? 'Hilfst du uns, das Spiel zu verbessern?' : 'Help us improve the game?'}</h2>
+          <p>{de ? 'Mit deiner Zustimmung messen wir Besuche, Kampagnenquellen, Trailer-Nutzung und Klicks zur Store-Seite. Keine Werbepixel und kein Fingerprinting. Ohne Zustimmung bleibt die Website vollständig nutzbar.' : 'With your consent we measure visits, campaign sources, trailer engagement and clicks to the store page. No advertising pixels or fingerprinting. The website works fully without consent.'}</p>
           <Link className="underline inline-block mt-2" to="/datenschutz">{de ? 'Details und Speicherdauer' : 'Details and retention'}</Link>
           {privacySignal() && <p className="mt-2">{de ? 'Dein Browser widerspricht dem Tracking (DNT/GPC). Die Analyse bleibt aus.' : 'Your browser opts out (DNT/GPC). Analytics stays disabled.'}</p>}
         </div>

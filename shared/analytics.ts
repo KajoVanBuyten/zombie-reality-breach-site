@@ -1,5 +1,5 @@
 /** The only values admitted to analytics. Never send full URLs, free text, account IDs or form contents. */
-export const EVENTS = ['page_view', 'navigation', 'beta_click', 'outbound_click', 'download', 'contact_click', 'scroll', 'engaged', 'trailer_start', 'trailer_progress', 'trailer_complete', 'language_change', 'client_error'] as const;
+export const EVENTS = ['page_view', 'navigation', 'beta_click', 'store_click', 'outbound_click', 'download', 'contact_click', 'scroll', 'engaged', 'trailer_start', 'trailer_progress', 'trailer_complete', 'language_change', 'client_error'] as const;
 export type EventName = typeof EVENTS[number];
 export const CONSENT_VERSION = '2026-11-19-v1';
 export const RETENTION_DAYS = 90;

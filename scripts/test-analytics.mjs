@@ -23,6 +23,7 @@ const id = () => randomUUID().replaceAll('-','');
 const events = [
   {id:id(),name:'page_view',path:'/?email=private@example.org',target:'private@example.org',language:'de'},
   {id:id(),name:'beta_click',path:'/news/launch?secret=private',target:'hero_beta',language:'de'},
+  {id:id(),name:'store_click',path:'/',target:'bottom_store',language:'de'},
   {id:id(),name:'scroll',path:'/private/account-123',value:900},
 ];
 const body = {consent,token,attribution:{source:'integration-test',medium:'qa',campaign:'private@example.org'},events};
@@ -31,7 +32,7 @@ assert.equal((await post('events', body)).status, 200);
 assert.equal((await post('events', {...body,token:token+'.extra'})).status, 401);
 assert.equal((await post('events', {...body,events:[{id:id(),name:'secret_form_contents'}]})).status, 400);
 const result = await report();
-assert.equal(result.totals.events - start.totals.events, 3, 'retries deduplicate');
+assert.equal(result.totals.events - start.totals.events, 4, 'retries deduplicate');
 assert.equal(result.totals.sessions - start.totals.sessions, 1);
 assert.equal(result.totals.beta_sessions - start.totals.beta_sessions, 1);
 assert.ok(result.pages.some(p => p.path === '/other'));

@@ -96,10 +96,10 @@ export function DatenschutzPage() {
 
           <Section title="4. Optionale Website-Analyse">
             <p>
-              Nur nach Ihrer freiwilligen Einwilligung analysieren wir Seitenaufrufe, interne Navigation, Klicks zum
-              Beta-Zugang, externe Links und Downloads, Trailer-Wiedergabe, Scrolltiefe, aktive Besuchsdauer,
+              Nur nach Ihrer freiwilligen Einwilligung analysieren wir Seitenaufrufe, interne Navigation, Klicks zur
+              Store-Seite und zum Beta-Zugang, externe Links und Downloads, Trailer-Wiedergabe, Scrolltiefe, aktive Besuchsdauer,
               Sprachwechsel und die Anzahl technischer Fehler. Die Analyse dient der Verbesserung der Website und
-              der Bewertung unserer Beta-Kampagne. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
+              der Bewertung unserer Kampagnen für das Spiel. Rechtsgrundlagen sind Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
               Eine Ablehnung hat keine Auswirkungen auf die Nutzung der Website.
             </p>
             <p>Gespeichert werden eine zufällige Sitzungskennung, Ereignisart und Zeitpunkt, bereinigte Seitenpfade,
@@ -108,7 +108,7 @@ export function DatenschutzPage() {
               Referrer-URLs, URL-Abfrageparameter außerhalb der genannten Kampagnenkennungen, Namen, E-Mail-Adressen,
               Formulareingaben oder Fehlertexte. Bitte verwenden Sie in Kampagnenkennungen keine personenbezogenen Daten.
               Es gibt keine Werbepixel, kein Fingerprinting und keinen Abgleich mit Meta-Konten oder Spielkennungen.
-              Ein Klick zum Beta-Zugang ist kein bestätigter Beitritt und keine Installation.</p>
+              Ein Klick zur Store-Seite oder zum Beta-Zugang ist kein bestätigter Kauf, Beitritt oder Download.</p>
             <p>Ihre Auswahl wird im lokalen Browserspeicher für 180 Tage gespeichert. Nur nach Zustimmung wird eine
               zufällige Sitzungskennung im Sitzungsspeicher des Tabs abgelegt; nach 30 Minuten Inaktivität oder spätestens
               nach 24 Stunden beginnt eine neue Sitzung. Analysedaten werden bei Cloudflare in einer separaten D1-Datenbank

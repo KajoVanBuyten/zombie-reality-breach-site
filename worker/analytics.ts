@@ -64,14 +64,14 @@ export async function handleAnalytics(path: string, request: Request, env: Env):
     const since = until - days * 86400_000;
     const query = (sql: string) => db.prepare(sql).bind(since, until);
     const result = await db.batch([
-      query("SELECT COUNT(*) events, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name='beta_click' THEN session END) beta_sessions, COUNT(DISTINCT CASE WHEN name='engaged' THEN session END) engaged_sessions FROM analytics_events WHERE at >= ? AND at <= ?"),
-      query("SELECT date(at/1000,'unixepoch') day, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name='beta_click' THEN session END) beta_sessions FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY day ORDER BY day"),
-      query("SELECT source,medium,campaign,content, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name='beta_click' THEN session END) beta_sessions FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY source,medium,campaign,content ORDER BY sessions DESC LIMIT 200"),
-      query("SELECT path, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, SUM(name='beta_click') beta_clicks FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY path ORDER BY page_views DESC LIMIT 100"),
+      query("SELECT COUNT(*) events, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name IN ('beta_click','store_click') THEN session END) beta_sessions, COUNT(DISTINCT CASE WHEN name='engaged' THEN session END) engaged_sessions FROM analytics_events WHERE at >= ? AND at <= ?"),
+      query("SELECT date(at/1000,'unixepoch') day, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name IN ('beta_click','store_click') THEN session END) beta_sessions FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY day ORDER BY day"),
+      query("SELECT source,medium,campaign,content, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name IN ('beta_click','store_click') THEN session END) beta_sessions FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY source,medium,campaign,content ORDER BY sessions DESC LIMIT 200"),
+      query("SELECT path, COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, SUM(name IN ('beta_click','store_click')) beta_clicks FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY path ORDER BY page_views DESC LIMIT 100"),
       query("SELECT name,target,value,COUNT(*) count,COUNT(DISTINCT session) sessions FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY name,target,value ORDER BY count DESC LIMIT 200"),
       query("SELECT device,browser,country,language,COUNT(DISTINCT session) sessions FROM analytics_events WHERE at >= ? AND at <= ? GROUP BY device,browser,country,language ORDER BY sessions DESC LIMIT 100"),
     ]);
-    const previous = await db.prepare("SELECT COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name='beta_click' THEN session END) beta_sessions FROM analytics_events WHERE at >= ? AND at < ?").bind(since - days * 86400_000, since).first();
+    const previous = await db.prepare("SELECT COUNT(DISTINCT session) sessions, SUM(name='page_view') page_views, COUNT(DISTINCT CASE WHEN name IN ('beta_click','store_click') THEN session END) beta_sessions FROM analytics_events WHERE at >= ? AND at < ?").bind(since - days * 86400_000, since).first();
     let game: unknown = null;
     if (env.DB) {
       try { game = await env.DB.prepare('SELECT COUNT(*) reporting_installations, SUM(first_seen >= ?) first_reports_in_period, SUM(last_seen >= ?) active_installations_in_period, SUM(last_seen >= ?) online_installations FROM live_players').bind(since, since, until - 150_000).first(); }
