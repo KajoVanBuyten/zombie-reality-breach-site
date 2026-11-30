@@ -168,11 +168,9 @@ export const zombieKinds: { name: string; from: string; fromDe: string; desc: st
   { name: 'Boss', from: 'Every 5th wave (Rift: every 10th)', fromDe: 'Jede 5. Welle (Rift: jede 10.)', desc: 'Twice the size, a health bar, and headshots barely scratch it. Blades bounce off.', descDe: 'Doppelt so groß, mit Lebensbalken, und Kopfschüsse kratzen nur. Klingen prallen ab.' },
 ];
 
-/** Boards that open at launch: each Easy/Hard and Solo/Co-op. */
+/** Boards shown on the site: each Easy/Hard and Solo/Co-op. The Outbreak boards (rooftop, safezone, gasstation; keys
+ *  leaderboard.rooftop/safeZone/gasStation) come back when Outbreak is part of the game: it is not yet (store 2026-11-30). */
 export const leaderboardModes = [
   { key: 'leaderboard.realityBreach', board: 'room', family: 'Reality Breach' },
   { key: 'leaderboard.rift', board: 'rift', family: 'Rift' },
-  { key: 'leaderboard.rooftop', board: 'rooftop', family: 'Outbreak' },
-  { key: 'leaderboard.safeZone', board: 'safezone', family: 'Outbreak' },
-  { key: 'leaderboard.gasStation', board: 'gasstation', family: 'Outbreak' },
 ] as const;

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Eye, Crosshair, Swords, Target, ShoppingCart, Lock, Waves, Users, Trophy, Pill, Flame, Car, ArrowRight } from 'lucide-react';
+import { Eye, Crosshair, Swords, Target, ShoppingCart, Lock, Waves, Users, Trophy, Pill, Flame, Car, ArrowRight, Gift } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import SteelCard from '@/components/SteelCard';
 import HazardDivider from '@/components/HazardDivider';
@@ -20,7 +20,8 @@ const features = [
   { icon: Lock, key: 'armory', en: 'Armory: unlock new weapons for good by reaching waves and paying once. Reality Breach and Outbreak keep separate accounts; Rift runs on coins instead.', de: 'Arsenal: Schalte neue Waffen dauerhaft frei, indem du Wellen erreichst und einmal zahlst. Reality Breach und Outbreak haben getrennte Konten; Rift läuft stattdessen auf Coins.' },
   { icon: Waves, key: 'waves', en: 'Endless waves that get harder: more zombies, faster, in groups, with runners from wave 2, brutes from wave 3 and a boss every fifth wave. How long can you last?', de: 'Endlose Wellen, die härter werden: mehr Zombies, schneller, in Gruppen, mit Runnern ab Welle 2, Brutes ab Welle 3 und jede fünfte Welle einem Boss. Wie lange hältst du durch?' },
   { icon: Users, key: 'coop', en: 'Co-op for up to four: Reality Breach in the same room, Rift in the same room or online, Outbreak local or online once it is released (three in Rooftop and Safe Zone, four in Gas Station). A teammate\u2019s hand on you for three seconds gets you back up.', de: 'Co-op für bis zu vier: Reality Breach im selben Raum, Rift im selben Raum oder online, Outbreak nach seiner Veröffentlichung lokal oder online (drei in Rooftop und Safe Zone, vier in Gas Station). Drei Sekunden Hand auflegen, und ein Mitspieler steht wieder auf.' },
-  { icon: Trophy, key: 'lb', en: 'Leaderboards per mode, difficulty and solo or co-op, in the game and live on this website. Scores are sent only with your consent.', de: 'Bestenlisten pro Modus, Schwierigkeit und Solo/Co-op, im Spiel und live auf dieser Website. Punkte werden nur mit deiner Zustimmung gesendet.' },
+  { icon: Trophy, key: 'lb', en: 'Leaderboards per mode, difficulty and solo or co-op, in the game and live on this website, and 45 achievements. Scores are sent only with your consent.', de: 'Bestenlisten pro Modus, Schwierigkeit und Solo/Co-op, im Spiel und live auf dieser Website, und 45 Erfolge. Punkte werden nur mit deiner Zustimmung gesendet.' },
+  { icon: Gift, key: 'bonus', en: 'Bonus: the golden Desert Eagle from the AR quest on zombierealitybreach.com.', de: 'Bonus: die goldene Desert Eagle aus der AR-Quest auf zombierealitybreach.com.' },
   { icon: Pill, key: 'pills', en: 'Pain pills: hold them to your mouth to heal half your health. Easy starts you with one, Hard with none.', de: 'Schmerztabletten: zum Mund halten, und die Hälfte deiner Gesundheit ist zurück. Easy startet mit einer, Hard mit keiner.' },
 ];
 

@@ -16,7 +16,7 @@ const facts = [
   { label: 'Genre', value: 'Zombie survival shooter, mixed reality (VR mode in development)' },
   { label: 'Modes', value: 'Reality Breach (MR, room scan) · Rift (MR, no room scan, roguelite) · Outbreak (full VR, in development: Rooftop, Safe Zone, Gas Station)' },
   { label: 'Players', value: '1–4 in Reality Breach (same room) and Rift (same room or online). Outbreak (in development): 1–4 in Gas Station, 1–3 in Rooftop and Safe Zone, local or online.' },
-  { label: 'Business model', value: 'Free to start: 90 minutes each for Reality Breach and Rift, then buy single modes or bundles, plus an optional Armory add-on; the complete pack follows with Outbreak. No loot boxes, no purchasable currency.' },
+  { label: 'Business model', value: 'Free to start: 90 minutes each for Reality Breach and Rift, a started run can always be finished; then buy single modes or the Complete Pack, which includes OUTBREAK at no extra cost when it arrives, plus an optional Armory add-on. No loot boxes, no pay-to-win, no purchasable currency.' },
   { label: 'Engine', value: 'Unity 6, Meta XR SDK' },
   { label: 'Website', value: 'zombierealitybreach.com' },
   { label: 'Press contact', value: CONTACT_EMAIL },

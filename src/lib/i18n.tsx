@@ -46,7 +46,7 @@ const translations: Record<string, Record<Lang, string>> = {
   'home.latestNews': { en: 'Latest Transmissions', de: 'Letzte Übertragungen' },
   'home.allNews': { en: 'All News', de: 'Alle News' },
   'home.free.title': { en: 'Free to start', de: 'Kostenlos anfangen' },
-  'home.free.text': { en: 'Play Reality Breach and Rift for 90 minutes each for free. Then buy the modes you want. Outbreak (VR) and the complete pack follow later. No loot boxes.', de: 'Spiele Reality Breach und Rift je 90 Minuten kostenlos. Danach kaufst du die Modi, die du willst. Outbreak (VR) und das Komplettpaket folgen später. Keine Lootboxen.' },
+  'home.free.text': { en: 'Play REALITY BREACH and RIFT for 90 minutes each for free, and you can always finish a run you started. Then buy only the modes you want, or all of them in the Complete Pack. OUTBREAK (VR) arrives in a later update, free for Complete Pack owners. No loot boxes, no pay-to-win.', de: 'Spiele REALITY BREACH und RIFT je 90 Minuten kostenlos; einen angefangenen Lauf spielst du immer zu Ende. Danach kaufst du nur die Modi, die du willst, oder alle im Komplettpaket. OUTBREAK (VR) kommt mit einem späteren Update, mit dem Komplettpaket ohne Aufpreis. Keine Lootboxen, kein Pay-to-win.' },
   'home.cta.title': { en: 'Coming soon to Meta Quest 3 and 3S.', de: 'Bald für Meta Quest 3 und 3S.' },
   'loop.scan': { en: 'Scan room', de: 'Raum scannen' },
   'loop.confirm': { en: 'Confirm breach points', de: 'Durchbrüche bestätigen' },
