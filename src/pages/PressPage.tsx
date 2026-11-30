@@ -11,7 +11,7 @@ import SocialLinks from '@/components/SocialLinks';
 const facts = [
   { label: 'Developer', value: 'KaMa Studios' },
   { label: 'Based in', value: 'Cologne, Germany' },
-  { label: 'Release', value: 'Coming soon to Meta Quest 3 and 3S · Early Access planned' },
+  { label: 'Release', value: 'Out now on Meta Quest 3 and 3S · Early Access' },
   { label: 'Platforms', value: 'Meta Quest 3, Meta Quest 3S' },
   { label: 'Genre', value: 'Zombie survival shooter, mixed reality (VR mode in development)' },
   { label: 'Modes', value: 'Reality Breach (MR, room scan) · Rift (MR, no room scan, roguelite) · Outbreak (full VR, in development: Rooftop, Safe Zone, Gas Station)' },
@@ -25,7 +25,7 @@ const facts = [
 
 const descriptions: { label: string; en: string }[] = [
   { label: 'Short', en: 'Zombie Reality Breach is a zombie survival shooter for Meta Quest 3 and 3S: zombies smash through the real doors of your home in mixed reality, or a portal tears open your wall and the dead march in.' },
-  { label: 'Medium', en: 'Zombie Reality Breach comes with three mode families. In REALITY BREACH the game reads your room scan and zombies break through your real doors; between waves you restock in the shop and unlock weapons in the Armory. In RIFT a portal tears open your wall onto one of five worlds: pistols fixed to your hands, three hearts, an upgrade after every wave, a boss every tenth wave and roguelite runs. Play alone or in co-op for up to four. OUTBREAK, a full VR mode family at a gas station in the woods at night, is in development. Coming soon to Meta Quest 3 and 3S.' },
+  { label: 'Medium', en: 'Zombie Reality Breach comes with three mode families. In REALITY BREACH the game reads your room scan and zombies break through your real doors; between waves you restock in the shop and unlock weapons in the Armory. In RIFT a portal tears open your wall onto one of five worlds: pistols fixed to your hands, three hearts, an upgrade after every wave, a boss every tenth wave and roguelite runs. Play alone or in co-op for up to four. OUTBREAK, a full VR mode family at a gas station in the woods at night, follows in a later update. Out now in Early Access on Meta Quest 3 and 3S.' },
 ];
 
 /** File size from src/content/asset-manifest.json (written by scripts/Build-WebAssets.ps1), e.g. "23.0 MB". */

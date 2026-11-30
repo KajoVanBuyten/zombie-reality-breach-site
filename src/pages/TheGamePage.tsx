@@ -7,12 +7,12 @@ import { modeFamilies } from '@/content/modes';
 import KeyArt from '@/components/KeyArt';
 import PageHero from '@/components/PageHero';
 import Backdrop from '@/components/Backdrop';
-import { keyArtThemes } from '@/lib/site';
+import { META_URL, keyArtThemes } from '@/lib/site';
 
 const features = [
   { icon: Eye, key: 'mr', en: 'True mixed reality in Reality Breach: the game reads your room scan and turns your real doors into breach points. No door detected? Mark one on any wall by hand.', de: 'Echte Mixed Reality in Reality Breach: Das Spiel liest deinen Raumscan und macht deine echten Türen zu Durchbruchstellen. Keine Tür erkannt? Dann markierst du eine von Hand an einer Wand.' },
   { icon: Flame, key: 'rift', en: 'Rift: no room scan. Point at a wall and a portal tears it open onto one of five worlds. One pistol to start, a second from the first boss, three hearts, an upgrade after every wave, a boss every tenth wave.', de: 'Rift: ohne Raumscan. Zeig auf eine Wand, und ein Portal reißt sie zu einer von fünf Welten auf. Eine Pistole zum Start, die zweite ab dem ersten Boss, drei Herzen, ein Upgrade nach jeder Welle, jede zehnte Welle ein Boss.' },
-  { icon: Car, key: 'outbreak', en: 'Outbreak, in development: full VR at Pine Creek Station, a gas station in the woods at night, with Rooftop, Safe Zone and Gas Station and a headlamp on your forehead from the start. It runs in our development builds and is not part of the BETA yet.', de: 'Outbreak, in Entwicklung: volles VR an der Pine Creek Station, einer Tankstelle im Wald bei Nacht, mit Rooftop, Safe Zone und Gas Station und Stirnlampe von Anfang an. Es läuft in unseren Entwicklungsversionen und ist noch nicht Teil der BETA.' },
+  { icon: Car, key: 'outbreak', en: 'Outbreak, in development: full VR at Pine Creek Station, a gas station in the woods at night, with Rooftop, Safe Zone and Gas Station and a headlamp on your forehead from the start. It is not part of the game yet and arrives in a later update, free for Complete Pack owners.', de: 'Outbreak, in Entwicklung: volles VR an der Pine Creek Station, einer Tankstelle im Wald bei Nacht, mit Rooftop, Safe Zone und Gas Station und Stirnlampe von Anfang an. Es ist noch nicht Teil des Spiels und kommt mit einem späteren Update, für Besitzer des Komplettpakets ohne Aufpreis.' },
   { icon: Crosshair, key: 'weapon', en: 'Physical weapon handling: draw from holsters, eject and insert magazines by hand, rack the slide, pump the shotgun, break open the double barrel, load the revolver round by round.', de: 'Physische Waffenbedienung: aus Holstern ziehen, Magazine per Hand wechseln, Schlitten durchladen, Schrotflinte pumpen, Doppellauf aufbrechen, den Revolver Patrone für Patrone laden.' },
   { icon: Swords, key: 'melee', en: 'Melee: the wooden bat lands with a KLONG, blades cut through or get stuck in bone when the swing is too weak. The katana works best with both hands.', de: 'Nahkampf: Der Holzschläger landet mit einem KLONG, Klingen schneiden durch oder bleiben im Knochen stecken, wenn der Hieb zu schwach war. Die Katana wirkt am besten mit beiden Händen.' },
   { icon: Target, key: 'hit', en: 'Hit zones: headshots count, limbs come off, and zombies that lose their legs keep crawling.', de: 'Trefferzonen: Kopfschüsse zählen, Gliedmaßen fliegen ab, und Zombies ohne Beine kriechen weiter.' },
@@ -71,13 +71,13 @@ export default function TheGamePage() {
             <>
               <p>Zombie Reality Breach macht dein Zuhause zur letzten Verteidigungslinie. Setz deine Meta Quest auf, schau dich in deinem Wohnzimmer um und höre das erste Klopfen an der Tür. Kurz darauf fliegt sie aus den Angeln und die Toten strömen herein.</p>
               <p>Greif die Pistole von der Hüfte, den Baseballschläger über die Schulter und halte die Stellung. Drei Modusfamilien warten: REALITY BREACH in deinem gescannten Raum, RIFT mit einem Portal in deiner Wand und, noch in Entwicklung, OUTBREAK in vollem VR an einer Tankstelle im Wald bei Nacht.</p>
-              <p className="text-bone">Bald für Meta Quest 3 und 3S, Early Access geplant. REALITY BREACH und RIFT kannst du je 90 Minuten kostenlos spielen.</p>
+              <p className="text-bone">Jetzt im Early Access für Meta Quest 3 und 3S. REALITY BREACH und RIFT kannst du je 90 Minuten kostenlos spielen.</p>
             </>
           ) : (
             <>
               <p>Zombie Reality Breach turns your own home into the last line of defence. Put on your Meta Quest, look around your living room, and hear the first knock on the door. Moments later it bursts off its hinges and the dead pour in.</p>
               <p>Grab the pistol from your hip, the baseball bat from over your shoulder, and hold the line. Three mode families are waiting: REALITY BREACH in your scanned room, RIFT with a portal in your wall, and, still in development, OUTBREAK in full VR at a gas station in the woods at night.</p>
-              <p className="text-bone">Coming soon to Meta Quest 3 and 3S, Early Access planned. REALITY BREACH and RIFT can each be played for 90 minutes for free.</p>
+              <p className="text-bone">Out now in Early Access on Meta Quest 3 and 3S. REALITY BREACH and RIFT can each be played for 90 minutes for free.</p>
             </>
           )}
         </div>
@@ -185,7 +185,7 @@ export default function TheGamePage() {
           <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Internet für Online-Co-op, Bestenlisten und den Online-Fortschritt' : 'Internet for online co-op, leaderboards and online progress'}</li>
         </ul>
         <p className="text-xs text-bone-muted/60 font-body font-light mt-6">
-          {de ? 'Screenshots folgen mit der Store-Seite.' : 'Screenshots will follow with the store page.'}
+          <a href={META_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-bone">{de ? 'Screenshots und Videos auf der Store-Seite' : 'Screenshots and videos on the store page'}</a>
         </p>
       </section>
     </div>

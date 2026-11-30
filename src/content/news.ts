@@ -16,6 +16,18 @@ export interface NewsPost {
 
 export const newsPosts: NewsPost[] = [
   {
+    slug: 'early-access-out-now',
+    title: 'Out now in Early Access',
+    titleDe: 'Jetzt im Early Access',
+    category: 'Update',
+    date: '2026-12-01',
+    theme: keyArtThemes.realityBreach,
+    excerpt: 'Zombie Reality Breach is out now in Early Access on Meta Quest 3 and 3S: REALITY BREACH and RIFT, free to start, solo or in co-op for up to four.',
+    excerptDe: 'Zombie Reality Breach ist jetzt im Early Access für Meta Quest 3 und 3S erhältlich: REALITY BREACH und RIFT, kostenlos zum Einstieg, allein oder im Co-op zu viert.',
+    body: 'Zombie Reality Breach is out now in Early Access in the Meta Horizon Store for Meta Quest 3 and 3S. One download, two ways to play today. In REALITY BREACH your own room is the map: the dead smash through your real doors and walls, wave after wave, and between waves you restock in the shop. In RIFT you point at any wall and a portal tears it open: one pistol to start, a second from the first boss, three hearts, an upgrade after every wave and a boss every tenth wave. Both are free to start: play each mode for 90 minutes, and a run you started can always be finished. Then buy only the modes you want, or all of them in the Complete Pack. OUTBREAK, our full VR mode at a gas station in the woods at night, follows in a later update, at no extra cost for Complete Pack owners. Play alone or in co-op for up to four, climb the global leaderboards and collect 45 achievements. Thank you to everyone who played the ALPHA and the BETA: your runs and your feedback shaped this release. Early Access means we keep building, and balancing, new content and OUTBREAK are next.',
+    bodyDe: 'Zombie Reality Breach ist jetzt im Early Access im Meta Horizon Store für Meta Quest 3 und 3S erhältlich. Ein Download, zwei Spielweisen ab heute. In REALITY BREACH ist dein eigener Raum die Karte: Die Toten brechen durch deine echten Türen und Wände, Welle um Welle, und zwischen den Wellen rüstest du im Shop auf. In RIFT zeigst du auf eine beliebige Wand, und ein Portal reißt sie auf: eine Pistole zum Start, die zweite ab dem ersten Boss, drei Herzen, ein Upgrade nach jeder Welle und jede zehnte Welle ein Boss. Der Einstieg ist kostenlos: Jeden Modus spielst du 90 Minuten gratis, und einen angefangenen Lauf spielst du immer zu Ende. Danach kaufst du nur die Modi, die du willst, oder alle im Komplettpaket. OUTBREAK, unser Modus in vollem VR an einer Tankstelle im Wald bei Nacht, kommt mit einem späteren Update, für Besitzer des Komplettpakets ohne Aufpreis. Spiel allein oder im Co-op zu viert, kletter in den globalen Bestenlisten nach oben und sammle 45 Erfolge. Danke an alle, die die ALPHA und die BETA gespielt haben: Eure Läufe und euer Feedback stecken in diesem Release. Early Access heißt: Wir bauen weiter, als Nächstes kommen Balancing, neue Inhalte und OUTBREAK.',
+  },
+  {
     slug: 'beta-open-wall-breach',
     title: 'The BETA is open: the wall gives way',
     titleDe: 'Die BETA ist offen: Die Wand gibt nach',
