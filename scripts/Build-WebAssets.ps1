@@ -233,7 +233,7 @@ if (-not $SkipPress) {
   $readme = @"
 ZOMBIE REALITY BREACH - PRESS KIT
 KaMa Studios - https://zombierealitybreach.com - support@zombierealitybreach.com
-TikTok https://www.tiktok.com/@zombierealitybreach - Instagram https://www.instagram.com/zombierealitybreach/
+TikTok https://www.tiktok.com/@zombierealitybreach
 YouTube https://www.youtube.com/@ZombieRealityBreach
 
 Logo/        Logo (ZOMBIE lettering + REALITY BREACH), wordmark, skull signet, app icon.

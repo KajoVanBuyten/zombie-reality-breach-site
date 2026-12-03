@@ -1,23 +1,26 @@
 // Live player numbers for the home page (owner 2026-11-16). The game (LivePresence.cs in the game repo) reports:
 //   POST /api/live/ping    { id, mode }                      every minute while the app runs and is in front
-//   POST /api/live/round   { id, run, mode, role, kills, wave }  once per closed round
+//   POST /api/live/round   { id, run, mode, role, kills, wave, state? }  every minute of a round (state open) and at its
+//                          end (over, left, restart); builds before 2026-11-25 send it once at the end, without state
 //   POST /api/live/forget  { id }                            when the player deletes their online data
 // and the home page reads
 //   GET  /api/live/stats   { online, players, rounds, zombies }   cached 30 s per data center
 // id is a random installation ID (32 hex characters) the game makes for this alone; no IP address is stored.
 
 import type { Ctx, Env } from './env';
-import { HttpError, field, json, notConfigured, readObject } from './http';
+import { HttpError, field, json, notConfigured, optionalField, readObject } from './http';
 
 const ID = /^[a-f0-9]{32}$/;
 const RUN = /^[a-f0-9]{8,32}$/;
 const MODE = /^[a-z0-9_-]{1,24}$/;
 const ROLES = new Set(['solo', 'host', 'guest']);
+/** 'closed' is what a build without states reports: the round's end, not why. */
+const STATES = new Set(['open', 'over', 'left', 'restart', 'closed']);
 /** A sign of life comes every 60 s; a player counts as playing for two and a half of them. */
-const ONLINE_MS = 150_000;
+export const ONLINE_MS = 150_000;
 const CACHE_SECONDS = 30;
 /** Plausible upper ends; anything above is cut, not trusted. */
-const MAX_KILLS = 5000;
+const MAX_KILLS = 1_000_000;
 const MAX_WAVE = 999;
 
 function wholeNumber(body: Record<string, unknown>, name: string, max: number): number {
@@ -45,15 +48,25 @@ async function round(env: Env, body: Record<string, unknown>): Promise<Response>
   const mode = field(body, 'mode', MODE);
   const role = field(body, 'role', MODE);
   if (!ROLES.has(role)) throw new HttpError(400, 'invalid_role');
+  const state = optionalField(body, 'state', MODE) ?? 'closed';
+  if (!STATES.has(state)) throw new HttpError(400, 'invalid_state');
   const kills = wholeNumber(body, 'kills', MAX_KILLS);
   const wave = wholeNumber(body, 'wave', MAX_WAVE);
   const now = Date.now();
-  // The same run reported twice (a retry) counts once.
+  // One row per run, however often it is reported: the numbers only grow, an end is never reopened by a late report of
+  // the running round, and the role stays the first one (at the end of a co-op round the session may be gone already).
+  // Only the installation that reported the run may change it.
   await env.DB!.batch([
-    env.DB!.prepare('INSERT OR IGNORE INTO live_rounds (run, player, mode, role, kills, wave, at) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(run, id, mode, role, kills, wave, now),
     env.DB!.prepare(
-      'INSERT INTO live_players (id, first_seen, last_seen, mode) VALUES (?1, ?2, ?2, ?3) ON CONFLICT(id) DO UPDATE SET last_seen = ?2',
+      'INSERT INTO live_rounds (run, player, mode, role, kills, wave, at, state, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?7) ' +
+        'ON CONFLICT(run) DO UPDATE SET kills = MAX(live_rounds.kills, excluded.kills), wave = MAX(live_rounds.wave, excluded.wave), ' +
+        "state = CASE WHEN excluded.state = 'open' THEN live_rounds.state ELSE excluded.state END, updated = excluded.updated " +
+        'WHERE live_rounds.player = excluded.player',
+    ).bind(run, id, mode, role, kills, wave, now, state),
+    // The report of a running round is the sign of life with its mode; one of a round that ended says nothing about now.
+    env.DB!.prepare(
+      'INSERT INTO live_players (id, first_seen, last_seen, mode) VALUES (?1, ?2, ?2, ?3) ON CONFLICT(id) DO UPDATE SET last_seen = ?2' +
+        (state === 'open' ? ', mode = ?3' : ''),
     ).bind(id, now, mode),
   ]);
   return json({ ok: true });

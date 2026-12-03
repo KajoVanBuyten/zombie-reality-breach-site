@@ -1,4 +1,4 @@
-import { Instagram, Youtube } from 'lucide-react';
+import { Youtube } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/lib/site';
 
 // lucide has no TikTok mark; this is the plain note glyph in the same 24 px box, drawn with currentColor.
@@ -10,7 +10,7 @@ function TikTokIcon({ className }: { className?: string }) {
   );
 }
 
-const icons = { tiktok: TikTokIcon, instagram: Instagram, youtube: Youtube };
+const icons = { tiktok: TikTokIcon, youtube: Youtube };
 
 /** The social media profiles as icon links with their names (footer and press page). */
 export default function SocialLinks({ className = '' }: { className?: string }) {

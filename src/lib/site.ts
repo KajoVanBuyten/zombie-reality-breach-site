@@ -5,13 +5,14 @@ export const CONTACT_EMAIL = 'support@zombierealitybreach.com';
 /** Meta Quest BETA release channel (Meta share link). Since 2026-11-13 the website links only the BETA; the ALPHA button is gone. */
 export const META_BETA_URL = 'https://www.meta.com/s/8lI8SshPw';
 
-/** Meta Quest link used by the general calls to action (replace with the Coming Soon store URL when it is live). */
-export const META_URL = META_BETA_URL;
+/** The game's page in the Meta Horizon Store, used by the general calls to action (since 2026-11-30; before, they led to the
+ *  BETA). Without a language in the path Meta picks the visitor's own store language. */
+export const META_URL = 'https://www.meta.com/experiences/zombie-reality-breach/25218570581111764/';
 
-/** The game's social media profiles (account address social@zombierealitybreach.com, created 2026-10-21). Plain links, no embeds. */
+/** The game's social media profiles (account address social@zombierealitybreach.com, created 2026-10-21). Plain links, no embeds.
+ * The Instagram profile was deactivated by Instagram on 2026-11-23, so its link is gone from the site. */
 export const SOCIAL_LINKS = [
   { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@zombierealitybreach' },
-  { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/zombierealitybreach/' },
   { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@ZombieRealityBreach' },
 ] as const;
 

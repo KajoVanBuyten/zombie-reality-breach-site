@@ -19,8 +19,8 @@ export default function GameModesPage() {
         kicker={`// ${t('modes.title')}`}
         title={t('modes.title')}
         intro={de
-          ? 'Drei Modusfamilien: REALITY BREACH und RIFT in Mixed Reality in deinem eigenen Raum, dazu OUTBREAK in vollem VR an einer Tankstelle im Wald bei Nacht, das noch in Entwicklung ist. Das Spiel erscheint bald für Meta Quest 3 und 3S (Early Access geplant).'
-          : 'Three mode families: REALITY BREACH and RIFT in mixed reality in your own room, plus OUTBREAK in full VR at a gas station in the woods at night, which is still in development. The game is coming soon to Meta Quest 3 and 3S (Early Access planned).'}
+          ? 'Drei Modusfamilien: REALITY BREACH und RIFT in Mixed Reality in deinem eigenen Raum, dazu OUTBREAK in vollem VR an einer Tankstelle im Wald bei Nacht, das mit einem späteren Update kommt. Das Spiel ist jetzt im Early Access für Meta Quest 3 und 3S erhältlich.'
+          : 'Three mode families: REALITY BREACH and RIFT in mixed reality in your own room, plus OUTBREAK in full VR at a gas station in the woods at night, which arrives in a later update. The game is out now in Early Access on Meta Quest 3 and 3S.'}
       />
 
       <section className="py-16 lg:py-24 max-w-7xl mx-auto px-4 lg:px-8">
