@@ -20,7 +20,7 @@ export const newsPosts: NewsPost[] = [
     title: 'Out now in Early Access',
     titleDe: 'Jetzt im Early Access',
     category: 'Update',
-    date: '2026-12-01',
+    date: '2026-12-03',
     theme: keyArtThemes.realityBreach,
     excerpt: 'Zombie Reality Breach is out now in Early Access on Meta Quest 3 and 3S: REALITY BREACH and RIFT, free to start, solo or in co-op for up to four.',
     excerptDe: 'Zombie Reality Breach ist jetzt im Early Access für Meta Quest 3 und 3S erhältlich: REALITY BREACH und RIFT, kostenlos zum Einstieg, allein oder im Co-op zu viert.',
