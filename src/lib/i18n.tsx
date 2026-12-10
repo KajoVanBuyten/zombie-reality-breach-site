@@ -39,7 +39,7 @@ const translations: Record<string, Record<Lang, string>> = {
   'pitch.2.text': { en: 'Draw from your belt, rack the slide, swap magazines by hand, swing a bat. No button reloads.', de: 'Zieh vom Gürtel, lade durch, wechsle Magazine per Hand, schwing den Schläger. Kein Nachladen per Knopfdruck.' },
   'pitch.3.title': { en: 'Survive together.', de: 'Gemeinsam überleben.' },
   'pitch.3.text': { en: 'Co-op for up to four players: Reality Breach in the same room, Rift in the same room or online. Revive a downed friend with your hand.', de: 'Co-op für bis zu vier Spieler: Reality Breach im selben Raum, Rift im selben Raum oder online. Hilf einem Freund mit der Hand wieder auf.' },
-  'home.modes': { en: 'Three ways to survive', de: 'Drei Arten zu überleben' },
+  'home.modes': { en: 'Two ways to survive, a third on its way', de: 'Zwei Arten zu überleben, die dritte kommt noch' },
   'home.top5': { en: 'Global Leaderboards', de: 'Globale Bestenlisten' },
   'home.viewAll': { en: 'All boards', de: 'Alle Bestenlisten' },
   'home.latestNews': { en: 'Latest Transmissions', de: 'Letzte Übertragungen' },

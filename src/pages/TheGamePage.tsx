@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Eye, Crosshair, Swords, Target, ShoppingCart, Lock, Waves, Users, Trophy, Pill, Flame, Car, ArrowRight, Gift } from 'lucide-react';
+import { Eye, Crosshair, Swords, Target, ShoppingCart, Lock, Waves, Users, Trophy, Pill, Flame, Car, ArrowRight, Gift, GraduationCap, CalendarCheck } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import SteelCard from '@/components/SteelCard';
 import HazardDivider from '@/components/HazardDivider';
@@ -12,15 +12,17 @@ import { META_URL, keyArtThemes } from '@/lib/site';
 const features = [
   { icon: Eye, key: 'mr', en: 'True mixed reality in Reality Breach: the game reads your room scan and turns your real doors into breach points. No door detected? Mark one on any wall by hand.', de: 'Echte Mixed Reality in Reality Breach: Das Spiel liest deinen Raumscan und macht deine echten Türen zu Durchbruchstellen. Keine Tür erkannt? Dann markierst du eine von Hand an einer Wand.' },
   { icon: Flame, key: 'rift', en: 'Rift: no room scan. Point at a wall and a portal tears it open onto one of five worlds. One pistol to start, a second from the first boss, three hearts, an upgrade after every wave, a boss every tenth wave.', de: 'Rift: ohne Raumscan. Zeig auf eine Wand, und ein Portal reißt sie zu einer von fünf Welten auf. Eine Pistole zum Start, die zweite ab dem ersten Boss, drei Herzen, ein Upgrade nach jeder Welle, jede zehnte Welle ein Boss.' },
+  { icon: GraduationCap, key: 'training', en: 'Training: your first Reality Breach game starts with a short lesson in your own room. A voice guides you through drawing, shooting, reloading and the shop, and at the end two zombies and a boss break in.', de: 'Training: Dein erstes Spiel in Reality Breach beginnt mit einer kurzen Übung in deinem eigenen Raum. Eine englische Stimme führt dich durch Ziehen, Schießen, Nachladen und den Shop, und am Ende brechen zwei Zombies und ein Boss herein.' },
   { icon: Car, key: 'outbreak', en: 'Outbreak, in development: full VR at Pine Creek Station, a gas station in the woods at night, with Rooftop, Safe Zone and Gas Station and a headlamp on your forehead from the start. It is not part of the game yet and arrives in a later update, free for Complete Pack owners.', de: 'Outbreak, in Entwicklung: volles VR an der Pine Creek Station, einer Tankstelle im Wald bei Nacht, mit Rooftop, Safe Zone und Gas Station und Stirnlampe von Anfang an. Es ist noch nicht Teil des Spiels und kommt mit einem späteren Update, für Besitzer des Komplettpakets ohne Aufpreis.' },
   { icon: Crosshair, key: 'weapon', en: 'Physical weapon handling: draw from holsters, eject and insert magazines by hand, rack the slide, pump the shotgun, break open the double barrel, load the revolver round by round.', de: 'Physische Waffenbedienung: aus Holstern ziehen, Magazine per Hand wechseln, Schlitten durchladen, Schrotflinte pumpen, Doppellauf aufbrechen, den Revolver Patrone für Patrone laden.' },
   { icon: Swords, key: 'melee', en: 'Melee: the wooden bat lands with a KLONG, blades cut through or get stuck in bone when the swing is too weak. The katana works best with both hands.', de: 'Nahkampf: Der Holzschläger landet mit einem KLONG, Klingen schneiden durch oder bleiben im Knochen stecken, wenn der Hieb zu schwach war. Die Katana wirkt am besten mit beiden Händen.' },
   { icon: Target, key: 'hit', en: 'Hit zones: headshots count, limbs come off, and zombies that lose their legs keep crawling.', de: 'Trefferzonen: Kopfschüsse zählen, Gliedmaßen fliegen ab, und Zombies ohne Beine kriechen weiter.' },
   { icon: ShoppingCart, key: 'shop', en: 'Break shop: every kill pays 10 $, every cleared wave 25 $, into one account you keep for good. Spend it on weapons, ammo, mods and supplies between waves.', de: 'Pausenshop: Jeder Kill bringt 10 $, jede geschaffte Welle 25 $, auf ein Konto, das du dauerhaft behältst. Gib es zwischen den Wellen für Waffen, Munition, Aufsätze und Vorräte aus.' },
-  { icon: Lock, key: 'armory', en: 'Armory: unlock new weapons for good by reaching waves and paying once. Reality Breach and Outbreak keep separate accounts; Rift runs on coins instead.', de: 'Arsenal: Schalte neue Waffen dauerhaft frei, indem du Wellen erreichst und einmal zahlst. Reality Breach und Outbreak haben getrennte Konten; Rift läuft stattdessen auf Coins.' },
-  { icon: Waves, key: 'waves', en: 'Endless waves that get harder: more zombies, faster, in groups, with runners from wave 2, brutes from wave 3 and a boss every fifth wave. How long can you last?', de: 'Endlose Wellen, die härter werden: mehr Zombies, schneller, in Gruppen, mit Runnern ab Welle 2, Brutes ab Welle 3 und jede fünfte Welle einem Boss. Wie lange hältst du durch?' },
-  { icon: Users, key: 'coop', en: 'Co-op for up to four: Reality Breach in the same room, Rift in the same room or online, Outbreak local or online once it is released (three in Rooftop and Safe Zone, four in Gas Station). A teammate\u2019s hand on you for three seconds gets you back up.', de: 'Co-op für bis zu vier: Reality Breach im selben Raum, Rift im selben Raum oder online, Outbreak nach seiner Veröffentlichung lokal oder online (drei in Rooftop und Safe Zone, vier in Gas Station). Drei Sekunden Hand auflegen, und ein Mitspieler steht wieder auf.' },
-  { icon: Trophy, key: 'lb', en: 'Leaderboards per mode, difficulty and solo or co-op, in the game and live on this website, and 45 achievements. Scores are sent only with your consent.', de: 'Bestenlisten pro Modus, Schwierigkeit und Solo/Co-op, im Spiel und live auf dieser Website, und 45 Erfolge. Punkte werden nur mit deiner Zustimmung gesendet.' },
+  { icon: Lock, key: 'armory', en: 'Armory: unlock new weapons for good by reaching waves and paying once. Rift runs on coins instead.', de: 'Arsenal: Schalte neue Waffen dauerhaft frei, indem du Wellen erreichst und einmal zahlst. Rift läuft stattdessen auf Coins.' },
+  { icon: Waves, key: 'waves', en: 'Waves that get harder: more zombies, faster, in groups, with runners from wave 2, brutes from wave 3 and a boss every fifth wave. In RESCUE help arrives after wave ten; in ENDLESS it is all about how long you last.', de: 'Wellen, die härter werden: mehr Zombies, schneller, in Gruppen, mit Runnern ab Welle 2, Brutes ab Welle 3 und jede fünfte Welle einem Boss. In RESCUE kommt nach Welle zehn Hilfe; in ENDLESS zählt, wie lange du durchhältst.' },
+  { icon: CalendarCheck, key: 'daily', en: 'Daily tasks: one for Reality Breach and one for Rift, new every day. They pay 500 $ for the Armory or 500 Rift coins.', de: 'Tagesaufgaben: je eine für Reality Breach und für Rift, jeden Tag neu. Sie bringen 500 $ fürs Arsenal oder 500 Rift-Coins.' },
+  { icon: Users, key: 'coop', en: 'Co-op for up to four: Reality Breach in the same room, Rift in the same room or online. The FRIENDS page shows which of your Meta friends are playing, so you can join or invite them, and public Rift games are open to everyone. A teammate\u2019s hand on you for three seconds gets you back up.', de: 'Co-op für bis zu vier: Reality Breach im selben Raum, Rift im selben Raum oder online. Auf der Seite FRIENDS siehst du, welche deiner Meta-Freunde gerade spielen, steigst bei ihnen ein oder lädst sie zu dir ein, und öffentliche Rift-Spiele stehen allen offen. Drei Sekunden Hand auflegen, und ein Mitspieler steht wieder auf.' },
+  { icon: Trophy, key: 'lb', en: 'Leaderboards per mode, difficulty and solo or co-op, in the game and live on this website, plus more than 30 achievements to collect today. Scores are sent only with your consent.', de: 'Bestenlisten pro Modus, Schwierigkeit und Solo/Co-op, im Spiel und live auf dieser Website, dazu schon heute mehr als 30 Erfolge zum Sammeln. Punkte werden nur mit deiner Zustimmung gesendet.' },
   { icon: Gift, key: 'bonus', en: 'Bonus: the golden Desert Eagle from the AR quest on zombierealitybreach.com.', de: 'Bonus: die goldene Desert Eagle aus der AR-Quest auf zombierealitybreach.com.' },
   { icon: Pill, key: 'pills', en: 'Pain pills: hold them to your mouth to heal half your health. Easy starts you with one, Hard with none.', de: 'Schmerztabletten: zum Mund halten, und die Hälfte deiner Gesundheit ist zurück. Easy startet mit einer, Hard mit keiner.' },
 ];
@@ -31,21 +33,21 @@ const controls = [
   { button: 'Left X / right B', en: 'The gun button of that hand: release the magazine, or break the action open and shut (double barrel, sawed-off, revolver, flare gun)', de: 'Die Waffentaste der Hand: Magazin lösen oder die Waffe aufbrechen und schließen (Doppellauf, Sawed-off, Revolver, Leuchtpistole)' },
   { button: 'Hold left Y', en: 'Show the HUD (wave, ammo, money, health). In Rift the HUD hangs on the wall beside the portal instead.', de: 'HUD anzeigen (Welle, Munition, Geld, Leben). In Rift hängt das HUD stattdessen an der Wand neben dem Portal.' },
   { button: 'Right A / left X', en: 'Skip the break, restart after game over, confirm. In Rift: reload that hand\u2019s pistol.', de: 'Pause überspringen, nach Game Over neu starten, bestätigen. In Rift: die Pistole dieser Hand nachladen.' },
-  { button: 'Thumbsticks', en: 'Door setup: fine-tune the measured door frame. Gas Station: walk or teleport, snap or smooth turn.', de: 'Türeinrichtung: den vermessenen Türrahmen feinjustieren. Gas Station: laufen oder teleportieren, Snap- oder Smooth-Turn.' },
+  { button: 'Thumbsticks', en: 'Door setup: fine-tune the measured door frame. Rift: move the portal nearer or further.', de: 'Türeinrichtung: den vermessenen Türrahmen feinjustieren. Rift: das Portal näher heran oder weiter weg schieben.' },
   { button: 'Left menu button', en: 'Pause menu', de: 'Pausenmenü' },
   { button: 'Controller ray + trigger', en: 'Operate every menu, with either hand', de: 'Jedes Menü bedienen, mit beiden Händen' },
 ];
 
 const gearPositions = [
-  { pos: 'Right hip', posDe: 'Rechte Hüfte', item: 'A3500X pistol', itemDe: 'A3500X-Pistole' },
+  { pos: 'Right hip', posDe: 'Rechte Hüfte', item: 'A3500X pistol, with the baseball bat right behind it', itemDe: 'A3500X-Pistole, direkt dahinter der Baseballschläger' },
   { pos: 'Left hip', posDe: 'Linke Hüfte', item: 'Pistol 92 (once bought)', itemDe: 'Pistol 92 (nach dem Kauf)' },
   { pos: 'Chest left', posDe: 'Brust links', item: 'Magazine pouch (shells for a shotgun in the other hand)', itemDe: 'Magazintasche (Patronen für eine Schrotflinte in der anderen Hand)' },
   { pos: 'Chest right', posDe: 'Brust rechts', item: 'Pain pills, up to three', itemDe: 'Schmerztabletten, bis zu drei' },
   { pos: 'Front left / right', posDe: 'Vorne links / rechts', item: 'Desert Eagle and Revolver .357, cross-draw (once unlocked)', itemDe: 'Desert Eagle und Revolver .357, überkreuz gezogen (nach der Freischaltung)' },
   { pos: 'Back of the belt', posDe: 'Gürtel hinten', item: 'Flare gun', itemDe: 'Leuchtpistole' },
-  { pos: 'Back, over the shoulders', posDe: 'Rücken, über die Schultern', item: 'Two crossed slots, one long item each: long gun, katana or the wooden bat', itemDe: 'Zwei gekreuzte Halterungen, je ein langer Gegenstand: Langwaffe, Katana oder der Holzschläger' },
+  { pos: 'Back, over the shoulders', posDe: 'Rücken, über die Schultern', item: 'Two crossed slots, one long item each: long gun or katana', itemDe: 'Zwei gekreuzte Halterungen, je ein langer Gegenstand: Langwaffe oder Katana' },
   { pos: 'Hip pouch', posDe: 'Hüfttasche', item: 'Molotov or pipe bomb', itemDe: 'Molotow oder Rohrbombe' },
-  { pos: 'Forehead', posDe: 'Stirn', item: 'Headlamp: on and off with a grab at your forehead, 120 s of battery, recharges in the break. Standard gear in Outbreak.', itemDe: 'Stirnlampe: an und aus mit einem Griff an die Stirn, 120 s Akku, lädt in der Pause. In Outbreak Standardausrüstung.' },
+  { pos: 'Forehead', posDe: 'Stirn', item: 'Headlamp: on and off with a grab at your forehead, 120 s of battery, recharges in the break.', itemDe: 'Stirnlampe: an und aus mit einem Griff an die Stirn, 120 s Akku, lädt in der Pause.' },
 ];
 
 export default function TheGamePage() {
@@ -59,8 +61,8 @@ export default function TheGamePage() {
         kicker={`// ${t('game.title')}`}
         title={t('game.title')}
         intro={de
-          ? 'Dein Zuhause als letzte Verteidigungslinie: Mixed Reality mit Raumscan, ein Portal in deiner Wand, oder volles VR an einer Tankstelle bei Nacht. Echte Handgriffe an jeder Waffe.'
-          : 'Your home as the last line of defence: mixed reality with your room scan, a portal in your wall, or full VR at a gas station at night. Real hands-on handling for every weapon.'}
+          ? 'Dein Zuhause als letzte Verteidigungslinie: Mixed Reality in deinem gescannten Raum oder ein Portal in deiner Wand. Echte Handgriffe an jeder Waffe, allein oder mit Freunden.'
+          : 'Your home as the last line of defence: mixed reality in your own scanned room, or a portal in your wall. Hands-on handling for every weapon, alone or with friends.'}
       />
 
       {/* ABOUT */}
@@ -70,13 +72,13 @@ export default function TheGamePage() {
           {de ? (
             <>
               <p>Zombie Reality Breach macht dein Zuhause zur letzten Verteidigungslinie. Setz deine Meta Quest auf, schau dich in deinem Wohnzimmer um und höre das erste Klopfen an der Tür. Kurz darauf fliegt sie aus den Angeln und die Toten strömen herein.</p>
-              <p>Greif die Pistole von der Hüfte, den Baseballschläger über die Schulter und halte die Stellung. Drei Modusfamilien warten: REALITY BREACH in deinem gescannten Raum, RIFT mit einem Portal in deiner Wand und, noch in Entwicklung, OUTBREAK in vollem VR an einer Tankstelle im Wald bei Nacht.</p>
+              <p>Greif dir die Pistole von der Hüfte oder den Baseballschläger vom Gürtel und halte die Stellung. Zwei Modi warten schon: REALITY BREACH in deinem gescannten Raum und RIFT mit einem Portal in deiner Wand. Mit OUTBREAK, in vollem VR an einer Tankstelle im Wald bei Nacht, ist der dritte in Arbeit.</p>
               <p className="text-bone">Jetzt im Early Access für Meta Quest 3 und 3S. REALITY BREACH und RIFT kannst du je 90 Minuten kostenlos spielen.</p>
             </>
           ) : (
             <>
               <p>Zombie Reality Breach turns your own home into the last line of defence. Put on your Meta Quest, look around your living room, and hear the first knock on the door. Moments later it bursts off its hinges and the dead pour in.</p>
-              <p>Grab the pistol from your hip, the baseball bat from over your shoulder, and hold the line. Three mode families are waiting: REALITY BREACH in your scanned room, RIFT with a portal in your wall, and, still in development, OUTBREAK in full VR at a gas station in the woods at night.</p>
+              <p>Grab the pistol from your hip or the baseball bat from your belt, and hold the line. Two modes are waiting for you: REALITY BREACH in your scanned room and RIFT with a portal in your wall. A third, OUTBREAK in full VR at a gas station in the woods at night, is in development.</p>
               <p className="text-bone">Out now in Early Access on Meta Quest 3 and 3S. REALITY BREACH and RIFT can each be played for 90 minutes for free.</p>
             </>
           )}
@@ -180,8 +182,8 @@ export default function TheGamePage() {
         <h2 className="section-title font-heading text-2xl uppercase text-bone mb-4">{t('game.req')}</h2>
         <ul className="space-y-2 text-sm text-bone-muted font-body font-light">
           <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Meta Quest 3 oder 3S' : 'Meta Quest 3 or 3S'}</li>
-          <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Für Reality Breach: ein Raumscan (Einstellungen → Physischer Raum → Raum einrichten). Rift und Outbreak brauchen keinen Raumscan.' : 'For Reality Breach: a room scan (Settings → Physical Space → Space Setup). Rift and Outbreak need no room scan.'}</li>
-          <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Reality Breach und Rift: Spielfläche ca. 2 × 2 m oder mehr empfohlen. Rooftop braucht einen Quadratmeter, Safe Zone 1,5 bis 5 m Kantenlänge, Gas Station den Guardian plus Stick-Bewegung.' : 'Reality Breach and Rift: a play area of about 2 × 2 m or more recommended. Rooftop needs one square metre, Safe Zone 1.5 to 5 m a side, Gas Station your guardian plus stick movement.'}</li>
+          <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Für Reality Breach: ein Raumscan (Einstellungen → Physischer Raum → Raum einrichten). Rift braucht keinen Raumscan.' : 'For Reality Breach: a room scan (Settings → Physical Space → Space Setup). Rift needs no room scan.'}</li>
+          <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Reality Breach und Rift: Spielfläche ca. 2 × 2 m oder mehr empfohlen.' : 'Reality Breach and Rift: a play area of about 2 × 2 m or more recommended.'}</li>
           <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 bg-blood mt-2 flex-shrink-0" />{de ? 'Internet für Online-Co-op, Bestenlisten und den Online-Fortschritt' : 'Internet for online co-op, leaderboards and online progress'}</li>
         </ul>
         <p className="text-xs text-bone-muted/60 font-body font-light mt-6">

@@ -151,8 +151,8 @@ export default function GameModesPage() {
         <h2 className="section-title font-heading text-2xl uppercase text-bone mb-2">{de ? 'Rift: die Upgrades' : 'Rift: the upgrades'}</h2>
         <p className="text-sm text-bone-muted font-body font-light leading-relaxed mb-6">
           {de
-            ? 'Nach jeder Welle zwei Karten: eine gratis und schwächer, eine für Coins und stärker. Du nimmst eine; sie geht an die Pistole der Hand, die geklickt hat. Coins gibt es nur im Spiel, neue Spieler starten mit 500.'
-            : 'After every wave two cards: one free and weaker, one for coins and stronger. You take one; it goes to the pistol of the hand that clicked. Coins are earned in play only; new players start with 500.'}
+            ? 'Nach jeder Welle zwei Karten: eine gratis und schwächer, eine für Coins und stärker. Du nimmst eine; sie geht an die Pistole der Hand, die geklickt hat. Coins gibt es nur im Spiel, neue Spieler starten mit 500. Gefällt dir keine Karte, ziehst du für 100 Coins zwei neue.'
+            : 'After every wave two cards: one free and weaker, one for coins and stronger. You take one; it goes to the pistol of the hand that clicked. Coins are earned in play only; new players start with 500. Not happy with either card? 100 coins draw two new ones.'}
         </p>
         <div className="steel-card overflow-hidden overflow-x-auto">
           <table className="w-full text-sm">
@@ -221,7 +221,7 @@ export default function GameModesPage() {
               </tr>
               <tr className="border-b border-bg-steel/40">
                 <td className="px-4 py-3 font-heading text-xs text-ember uppercase">{de ? 'Zombies pro Welle' : 'Zombies per wave'}</td>
-                <td className="px-4 py-3" colSpan={2}>{de ? 'Gleich: 9 in Welle 1, dann +1 je Welle; zu Beginn einer Welle 6 gleichzeitig (3 in kleinen Räumen), mehr, je länger die Welle dauert' : 'The same: 9 in wave 1, then +1 per wave; 6 at once when a wave starts (3 in small rooms), more the longer the wave lasts'}</td>
+                <td className="px-4 py-3" colSpan={2}>{de ? 'Gleich: 9 in Welle 1, dann +1 je Welle; zu Beginn einer Welle 6 gleichzeitig, mehr, je länger die Welle dauert' : 'The same: 9 in wave 1, then +1 per wave; 6 at once when a wave starts, more the longer the wave lasts'}</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-heading text-xs text-ember uppercase">{de ? 'Bestenliste' : 'Leaderboard'}</td>

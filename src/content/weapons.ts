@@ -55,8 +55,8 @@ export const weapons: Weapon[] = [
   {
     id: 'crowbar', name: 'Crowbar', cls: 'melee', type: 'Melee · swing', typeDe: 'Nahkampf · Schwung',
     armory: { wave: 3, cost: 1000 }, shop: 80,
-    desc: 'Fast, hard, and it opens the loot crates at the gas station.',
-    descDe: 'Schnell, hart, und sie öffnet die Beutekisten an der Tankstelle.',
+    desc: 'Fast and hard. Once OUTBREAK is here, it will open the loot crates, too.',
+    descDe: 'Schnell und hart. Wenn OUTBREAK da ist, öffnet sie auch die Beutekisten.',
     handling: 'Quick swings, never gets stuck.', handlingDe: 'Schnelle Schläge, bleibt nie stecken.',
   },
   {
@@ -173,8 +173,8 @@ export const weapons: Weapon[] = [
   {
     id: 'bolt-rifle', name: 'Bolt Rifle', cls: 'rifle', type: 'Rifle · bolt action', typeDe: 'Gewehr · Repetierer',
     armory: { wave: 32, cost: 16000 }, shop: 500,
-    desc: 'Five rounds. A headshot drops walkers and runners on the spot. Built for the distances at the gas station.',
-    descDe: 'Fünf Patronen. Ein Kopfschuss legt Walker und Runner sofort um. Gebaut für die Distanzen an der Tankstelle.',
+    desc: 'Five rounds. A headshot drops walkers and runners on the spot. Built for long distances.',
+    descDe: 'Fünf Patronen. Ein Kopfschuss legt Walker und Runner sofort um. Gebaut für große Distanzen.',
     mag: '5 rounds (Mag+ 8)', magDe: '5 Patronen (Mag+ 8)',
     handling: 'Work the bolt between shots; takes the 2× scope and a suppressor.',
     handlingDe: 'Zwischen den Schüssen repetieren; nimmt Zielfernrohr 2× und Schalldämpfer.',
@@ -191,8 +191,8 @@ export const weapons: Weapon[] = [
   {
     id: 'chainsaw', name: 'Chainsaw', cls: 'special', type: 'Melee · running chain', typeDe: 'Nahkampf · laufende Kette',
     armory: { wave: 38, cost: 25000 }, shop: 600,
-    desc: 'The chain cuts through anything. Loud: at the gas station the noise draws the dead.',
-    descDe: 'Die Kette geht durch alles. Laut: an der Tankstelle lockt der Lärm die Toten an.',
+    desc: 'The chain cuts through anything. And it is loud.',
+    descDe: 'Die Kette geht durch alles. Und sie ist laut.',
     mag: 'Tank: 60 s at full revs, fuel in the shop', magDe: 'Tank: 60 s bei Vollgas, Sprit im Shop',
     handling: 'Trigger starts the motor. Hold the blade against them; the flashlight clips on too.',
     handlingDe: 'Der Abzug startet den Motor. Das Schwert dranhalten; die Taschenlampe passt auch dran.',
@@ -290,7 +290,7 @@ export const mods: Mod[] = [
     effect: 'Spread −25 % in two hands.', effectDe: 'Streuung −25 % zweihändig.' },
   { id: 'suppressor', name: 'Suppressor', nameDe: 'Schalldämpfer', price: 220, image: 'suppressor',
     fits: ['a3500x', 'pistol-92', 'uzi', 'mp5', 'ak-47', 'bolt-rifle'],
-    effect: 'Noise radius −70 %: at the gas station far fewer dead come running. Damage −5 %.', effectDe: 'Lärmradius −70 %: an der Tankstelle kommen viel weniger Tote gelaufen. Schaden −5 %.' },
+    effect: 'Keeps the noise down: 70 % less of it, which will matter in OUTBREAK. Damage −5 %.', effectDe: 'Macht die Waffe 70 % leiser, was in OUTBREAK wichtig wird. Schaden −5 %.' },
   { id: 'choke', name: 'Choke', nameDe: 'Choke', price: 170, image: 'choke',
     fits: ['sawed-off', 'double-barrel', 'pump-shotgun', 'auto-shotgun'],
     effect: 'Tighter pattern (−35 %), 15 % more reach.', effectDe: 'Engere Streuung (−35 %), 15 % mehr Reichweite.' },
@@ -300,7 +300,7 @@ export const mods: Mod[] = [
     fits: ['a3500x', 'pistol-92', 'revolver', 'lever-action', 'ak-47', 'bolt-rifle'],
     effect: 'Range +30 %, damage +8 %.', effectDe: 'Reichweite +30 %, Schaden +8 %.' },
   { id: 'scope', name: 'Scope 2×', nameDe: 'Zielfernrohr 2×', price: 250, fits: ['lever-action', 'bolt-rifle'], image: 'scope',
-    effect: 'Magnification for the gas station; spread −30 %. The glass only renders while an eye is at the eyepiece.', effectDe: 'Vergrößerung für die Tankstelle; Streuung −30 %. Das Glas rechnet nur, solange ein Auge am Okular ist.' },
+    effect: 'Magnification for long shots; spread −30 %. The glass only renders while an eye is at the eyepiece.', effectDe: 'Vergrößerung für weite Schüsse; Streuung −30 %. Das Glas rechnet nur, solange ein Auge am Okular ist.' },
   { id: 'speedloader', name: 'Speedloader', nameDe: 'Speedloader', price: 120, fits: ['revolver'], image: 'speedloader',
     effect: 'The ammo pouch hands you six rounds at once; hold them to the open cylinder.', effectDe: 'Die Patronentasche gibt sechs Patronen auf einmal; an die offene Trommel halten.' },
   { id: 'nails', name: 'Nails', nameDe: 'Nägel', price: 110, fits: ['bat', 'crowbar'], image: 'nails',
@@ -340,9 +340,9 @@ export const supplies: Supply[] = [
   { id: 'pouch', name: 'Molotov / Pipe Bomb Pouch+', nameDe: 'Molotow- / Rohrbomben-Tasche+', price: '50 $ per step', priceDe: '50 $ je Stufe', image: 'pouch',
     desc: 'Room for one more in the hip pouch, two steps: 1 → 2 → 3.', descDe: 'Platz für eine mehr in der Hüfttasche, zwei Stufen: 1 → 2 → 3.' },
   { id: 'boards', name: 'Boards', nameDe: 'Bretter', price: '40 $ for 2', priceDe: '40 $ für 2', image: 'boards',
-    desc: 'Nail them across a real doorway (Reality Breach) or the windows of the shop (Safe Zone, Gas Station).', descDe: 'Über eine echte Tür nageln (Reality Breach) oder vor die Fenster des Shops (Safe Zone, Gas Station).' },
+    desc: 'Nail them across a real doorway in Reality Breach.', descDe: 'In Reality Breach nagelst du sie über eine echte Tür.' },
   { id: 'headlamp', name: 'Headlamp', nameDe: 'Stirnlampe', price: '150 $ (Armory: 500 $ or wave 30)', priceDe: '150 $ (Arsenal: 500 $ oder Welle 30)', image: 'headlamp',
-    desc: 'A lamp on your forehead that recharges in the breaks. Grip it with a free hand to switch. Starting gear in OUTBREAK.', descDe: 'Eine Lampe an der Stirn, lädt in den Pausen nach. Mit der freien Hand greifen schaltet sie. In OUTBREAK Startausrüstung.' },
+    desc: 'A lamp on your forehead that recharges in the breaks. Grip it with a free hand to switch.', descDe: 'Eine Lampe an der Stirn, lädt in den Pausen nach. Mit der freien Hand greifen schaltet sie.' },
 ];
 
 /** The Armory ladder: wave gate and one-time price, cheapest first (ArmoryCatalog.cs). */
