@@ -129,9 +129,33 @@ const I18nContext = createContext<I18nCtx>({
   toggle: () => {},
 });
 
+const LANG_KEY = 'zrb.lang';
+
+/** The language chosen with the DE/EN button, else the first language of the browser that the site has, else English. */
+function startLanguage(): Lang {
+  try {
+    const chosen = localStorage.getItem(LANG_KEY);
+    if (chosen === 'de' || chosen === 'en') return chosen;
+  } catch { /* Blocked storage: the browser language decides. */ }
+  const wanted = navigator.languages?.length ? navigator.languages : [navigator.language ?? ''];
+  for (const entry of wanted) {
+    const code = entry.toLowerCase().split('-')[0];
+    if (code === 'de' || code === 'en') return code;
+  }
+  return 'en';
+}
+
+// Set before the first render: analytics reads the language from the document, and effects of child components run first.
+const initialLanguage = startLanguage();
+document.documentElement.lang = initialLanguage;
+
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en');
-  const toggle = useCallback(() => setLang((l) => (l === 'en' ? 'de' : 'en')), []);
+  const [lang, setLang] = useState<Lang>(initialLanguage);
+  const toggle = useCallback(() => {
+    const next: Lang = lang === 'en' ? 'de' : 'en';
+    try { localStorage.setItem(LANG_KEY, next); } catch { /* Blocked storage: the choice lasts for this visit. */ }
+    setLang(next);
+  }, [lang]);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const t = useCallback((key: string) => translations[key]?.[lang] ?? key, [lang]);
   return <I18nContext.Provider value={{ lang, t, toggle }}>{children}</I18nContext.Provider>;

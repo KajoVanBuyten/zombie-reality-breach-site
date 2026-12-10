@@ -157,7 +157,16 @@ export function DatenschutzPage() {
             </p>
           </Section>
 
-          <Section title="9. Ihre Rechte">
+          <Section title="9. Sprache der Website">
+            <p>
+              Die Website erscheint auf Deutsch oder Englisch, je nachdem, welche Sprache Ihr Browser bevorzugt. Diese
+              Einstellung wird dafür nur in Ihrem Browser ausgelesen. Wechseln Sie die Sprache über die Schaltfläche DE/EN,
+              merkt sich Ihr Browser die Auswahl im lokalen Browserspeicher, bis Sie ihn löschen. Das ist nötig, um die
+              von Ihnen gewählte Sprache anzuzeigen (§ 25 Abs. 2 Nr. 2 TDDDG).
+            </p>
+          </Section>
+
+          <Section title="10. Ihre Rechte">
             <p>
               Sie haben nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
               Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen eine
@@ -169,7 +178,7 @@ export function DatenschutzPage() {
             </p>
           </Section>
 
-          <p className="text-xs text-bone-muted/60">Stand: November 2026</p>
+          <p className="text-xs text-bone-muted/60">Stand: Dezember 2026</p>
         </div>
       </section>
     </div>
