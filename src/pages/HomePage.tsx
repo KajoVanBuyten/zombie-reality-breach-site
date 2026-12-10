@@ -130,6 +130,15 @@ export default function HomePage() {
             );
           })}
         </div>
+        <div className="mt-10 text-center">
+          <Link
+            to="/start"
+            data-track="home_start"
+            className="inline-flex items-center gap-2 px-7 py-3 border border-bone/60 text-bone hover:bg-bone hover:text-bg font-heading uppercase tracking-wider text-sm transition-all hover:scale-105"
+          >
+            {t('home.start')} <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </section>
 
       <HazardDivider />

@@ -155,6 +155,9 @@ export default function TheGamePage() {
             </div>
           ))}
         </div>
+        <Link to="/start" className="inline-flex items-center gap-1 mt-6 text-xs font-heading text-blood uppercase tracking-wider hover:gap-2 transition-all">
+          {t('home.start')} <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </section>
 
       <HazardDivider />

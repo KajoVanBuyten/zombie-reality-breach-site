@@ -8,6 +8,7 @@ import { META_URL } from '@/lib/site';
 const navLinks = [
   { to: '/', key: 'nav.home' },
   { to: '/game', key: 'nav.game' },
+  { to: '/start', key: 'nav.start' },
   { to: '/modes', key: 'nav.modes' },
   { to: '/arsenal', key: 'nav.arsenal' },
   { to: '/leaderboard', key: 'nav.leaderboard' },
@@ -39,12 +40,12 @@ export default function Navbar() {
           <BrandMark skullClass="h-9" wordmarkClass="h-11" />
         </Link>
 
-        <ul className="hidden lg:flex shrink-0 items-center gap-3 min-[1100px]:gap-5 xl:gap-6 whitespace-nowrap">
+        <ul className="hidden xl:flex shrink-0 items-center gap-5 min-[1400px]:gap-6 whitespace-nowrap">
           {navLinks.map((l) => (
             <li key={l.to}>
               <Link
                 to={l.to}
-                className={`text-xs min-[1100px]:text-sm font-heading uppercase tracking-wider transition-colors relative group ${
+                className={`text-sm font-heading uppercase tracking-wider transition-colors relative group ${
                   location.pathname === l.to ? 'text-blood' : 'text-bone-muted hover:text-bone'
                 }`}
               >
@@ -75,14 +76,14 @@ export default function Navbar() {
             {t('nav.join')}
           </a>
 
-          <button className="lg:hidden text-bone p-1" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
+          <button className="xl:hidden text-bone p-1" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-navigation">
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div id="mobile-navigation" className="lg:hidden bg-bg/95 backdrop-blur-md border-t border-bg-steel/60 animate-fade-in-up">
+        <div id="mobile-navigation" className="xl:hidden bg-bg/95 backdrop-blur-md border-t border-bg-steel/60 animate-fade-in-up">
           <ul className="px-4 py-4 space-y-2">
             {navLinks.map((l) => (
               <li key={l.to}>

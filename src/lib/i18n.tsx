@@ -11,6 +11,7 @@ interface I18nCtx {
 const translations: Record<string, Record<Lang, string>> = {
   'nav.home': { en: 'Home', de: 'Startseite' },
   'nav.game': { en: 'The Game', de: 'Das Spiel' },
+  'nav.start': { en: 'Getting started', de: 'Erste Schritte' },
   'nav.modes': { en: 'Game Modes', de: 'Spielmodi' },
   'nav.arsenal': { en: 'Arsenal', de: 'Arsenal' },
   'nav.leaderboard': { en: 'Leaderboard', de: 'Bestenliste' },
@@ -39,6 +40,7 @@ const translations: Record<string, Record<Lang, string>> = {
   'pitch.2.text': { en: 'Draw from your belt, rack the slide, swap magazines by hand, swing a bat. No button reloads.', de: 'Zieh vom Gürtel, lade durch, wechsle Magazine per Hand, schwing den Schläger. Kein Nachladen per Knopfdruck.' },
   'pitch.3.title': { en: 'Survive together.', de: 'Gemeinsam überleben.' },
   'pitch.3.text': { en: 'Co-op for up to four players: Reality Breach in the same room, Rift in the same room or online. Revive a downed friend with your hand.', de: 'Co-op für bis zu vier Spieler: Reality Breach im selben Raum, Rift im selben Raum oder online. Hilf einem Freund mit der Hand wieder auf.' },
+  'home.start': { en: 'New here? Start with this', de: 'Neu hier? So fängst du an' },
   'home.modes': { en: 'Two ways to survive, a third on its way', de: 'Zwei Arten zu überleben, die dritte kommt noch' },
   'home.top5': { en: 'Global Leaderboards', de: 'Globale Bestenlisten' },
   'home.viewAll': { en: 'All boards', de: 'Alle Bestenlisten' },

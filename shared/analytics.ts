@@ -6,7 +6,7 @@ export const RETENTION_DAYS = 90;
 export function pagePath(value: unknown): string {
   if (typeof value !== 'string') return '/other';
   const path = value.split(/[?#]/)[0].replace(/\/$/, '') || '/';
-  if (/^\/(?:|game|modes|arsenal|leaderboard|news|press|faq|impressum|datenschutz|privacy|terms|breach)$/.test(path)) return path;
+  if (/^\/(?:|game|start|modes|arsenal|leaderboard|news|press|faq|impressum|datenschutz|privacy|terms|breach)$/.test(path)) return path;
   if (/^\/news\/[a-z0-9-]{1,80}$/.test(path)) return path;
   return '/other';
 }

@@ -24,6 +24,7 @@ export default function Footer() {
               {[
                 { to: '/', label: t('nav.home') },
                 { to: '/game', label: t('nav.game') },
+                { to: '/start', label: t('nav.start') },
                 { to: '/modes', label: t('nav.modes') },
                 { to: '/arsenal', label: t('nav.arsenal') },
                 { to: '/leaderboard', label: t('nav.leaderboard') },

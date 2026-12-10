@@ -8,6 +8,7 @@ import AsciiSmoke from '@/components/AsciiSmoke';
 import Analytics from '@/components/Analytics';
 import HomePage from '@/pages/HomePage';
 import TheGamePage from '@/pages/TheGamePage';
+import StartPage from '@/pages/StartPage';
 import GameModesPage from '@/pages/GameModesPage';
 import ArsenalPage from '@/pages/ArsenalPage';
 import LeaderboardPage from '@/pages/LeaderboardPage';
@@ -35,6 +36,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/game" element={<TheGamePage />} />
+              <Route path="/start" element={<StartPage />} />
               <Route path="/modes" element={<GameModesPage />} />
               <Route path="/arsenal" element={<ArsenalPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
