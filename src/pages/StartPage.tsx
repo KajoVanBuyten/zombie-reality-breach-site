@@ -72,15 +72,15 @@ export default function StartPage() {
       icon: Users,
       title: de ? 'Im selben Raum' : 'In the same room',
       text: de
-        ? 'REALITY BREACH oder RIFT mit bis zu vier Leuten, jeder mit eigenem Headset im selben WLAN. Einer drückt HOST GAME, die anderen SEARCH NEARBY.'
-        : 'REALITY BREACH or RIFT with up to four people, each with their own headset on the same Wi-Fi. One of you presses HOST GAME, the others SEARCH NEARBY.',
+        ? 'REALITY BREACH oder RIFT mit bis zu vier Leuten, jeder mit eigenem Headset im selben WLAN. Einer drückt unter SAME ROOM auf HOST, die anderen auf SEARCH. Wie viele mitspielen, stellt der Host in der Lobby unter SLOTS ein.'
+        : 'REALITY BREACH or RIFT with up to four people, each with their own headset on the same Wi-Fi. One of you presses HOST under SAME ROOM, the others SEARCH. The host sets how many can join under SLOTS in the lobby.',
     },
     {
       icon: Wifi,
       title: de ? 'Jeder bei sich zu Hause' : 'Everyone at home',
       text: de
-        ? 'RIFT geht auch online. Einer drückt HOST ONLINE und verrät den Code, die anderen geben ihn unter JOIN WITH CODE ein. Noch leichter geht es über die Seite FRIENDS. Und wenn gerade niemand Zeit hat: FIND PUBLIC GAMES.'
-        : 'RIFT also works online. One of you presses HOST ONLINE and shares the code, the others enter it under JOIN WITH CODE. The FRIENDS page makes it even easier. And if nobody has time right now: FIND PUBLIC GAMES.',
+        ? 'RIFT geht auch online. Einer drückt unter ONLINE auf HOST und verrät den Code aus der Lobby, die anderen geben ihn unter JOIN A GAME mit ENTER A CODE ein. Noch leichter geht es über FRIENDS im Hauptmenü. Und wenn gerade niemand Zeit hat: PUBLIC GAMES.'
+        : 'RIFT also works online. One of you presses HOST under ONLINE and shares the code from the lobby, the others enter it under JOIN A GAME with ENTER A CODE. FRIENDS in the main menu makes it even easier. And if nobody has time right now: PUBLIC GAMES.',
     },
   ];
 
@@ -245,7 +245,9 @@ export default function StartPage() {
         <section className="py-16 lg:py-24 max-w-4xl mx-auto px-4 lg:px-8">
           <h2 className="section-title font-heading text-2xl lg:text-3xl uppercase text-bone mb-4">{de ? 'Mach es dir passend' : 'Make it yours'}</h2>
           <p className="text-sm text-bone-muted font-body font-light leading-relaxed mb-6">
-            {de ? 'Das alles findest du im Hauptmenü unter SETTINGS.' : 'You will find all of this in the main menu under SETTINGS.'}
+            {de
+              ? 'Das alles findest du im Hauptmenü unter SETTINGS. Im Spiel kommst du mit der MENU-Taste am linken Controller dorthin.'
+              : 'You will find all of this in the main menu under SETTINGS. During a game, press the MENU button on your left controller.'}
           </p>
           <div className="steel-card overflow-hidden">
             {startSettings.map((s) => (

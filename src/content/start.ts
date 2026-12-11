@@ -1,6 +1,6 @@
 /**
- * Texts of the page "Getting started" (/start). Facts from the game's code (version 0.1.6): ModeIntroSteps.cs,
- * TrainingRun.cs, LobbyPanel.*.cs, SettingsBoard.cs, RoomValidationConfig.cs. The game's own button labels stay English in
+ * Texts of the page "Getting started" (/start). Facts from the game's code (version 0.1.7, menu after concept A): ModeIntroSteps.cs,
+ * TrainingRun.cs, LobbyPanel.*.cs, SettingsBoard.cs, SessionLaunchSettings.cs, RoomValidationConfig.cs. The game's own button labels stay English in
  * both languages, because the game is in English.
  */
 
@@ -36,26 +36,26 @@ export const realityBreachSteps: StartText[] = [
   {
     title: 'Scan your room',
     titleDe: 'Scanne deinen Raum',
-    text: 'In the menu, go to REALITY BREACH and press PLAY. If the game asks for your room data, allow it. Never scanned this room before? Press SCAN ROOM, look around slowly, and add your door at the end. That is where they come in.',
-    textDe: 'Geh im Menü zu REALITY BREACH und drück PLAY. Fragt das Spiel nach deinen Raumdaten, erlaube den Zugriff. Du hast diesen Raum noch nie gescannt? Dann drück SCAN ROOM, sieh dich langsam um und trag am Ende deine Tür ein. Denn genau da kommen sie rein.',
+    text: 'In the main menu, press PLAY on the REALITY BREACH card. If your room is not ready yet, ROOM SETUP opens by itself. If the game asks for your room data, press ALLOW ACCESS. Never scanned this room before? Press SCAN ROOM, look around slowly, and add your door at the end. That is where they come in. Then press DONE.',
+    textDe: 'Drück im Hauptmenü auf der Karte REALITY BREACH auf PLAY. Ist dein Raum noch nicht bereit, öffnet sich ROOM SETUP von selbst. Fragt das Spiel nach deinen Raumdaten, drück ALLOW ACCESS. Du hast diesen Raum noch nie gescannt? Dann drück SCAN ROOM, sieh dich langsam um und trag am Ende deine Tür ein. Denn genau da kommen sie rein. Danach drückst du DONE.',
   },
   {
     title: 'Start the training',
     titleDe: 'Starte das Training',
-    text: 'Press PLAY SOLO. For your first game, TRAINING is already selected in the overview. Press START and a voice takes it from there.',
-    textDe: 'Drück PLAY SOLO. Bei deinem ersten Spiel ist in der Übersicht schon TRAINING ausgewählt. Drück START, ab da führt dich eine englische Stimme.',
+    text: 'Under SOLO, press PLAY. The lobby opens, and for your first game OBJECTIVE is already set to TRAINING. Press START TRAINING and a voice takes it from there.',
+    textDe: 'Drück unter SOLO auf PLAY. Die Lobby öffnet sich, und bei deinem ersten Spiel steht OBJECTIVE schon auf TRAINING. Drück START TRAINING, ab da führt dich eine englische Stimme.',
   },
   {
     title: 'Check the doors',
     titleDe: 'Prüf die Türen',
-    text: 'Every green frame is a door the dead come through. If one is off, point at a handle, hold the trigger and drag it into place. If a door is missing, look at its wall and press ADD DOOR. All good? Press A.',
-    textDe: 'Jeder grüne Rahmen ist eine Tür, durch die Zombies kommen. Sitzt einer schief, zeig auf einen Griff, halt den Trigger gedrückt und zieh ihn zurecht. Fehlt eine Tür, sieh die Wand an und drück ADD DOOR. Alles richtig? Dann drück A.',
+    text: 'The training begins with your doors. Every frame is a door the dead come through. If one is off, point at a handle, hold the trigger and drag it into place. If a door is missing, look at its wall and press ADD DOOR. All good? Press A or DONE - START GAME.',
+    textDe: 'Das Training beginnt mit deinen Türen. Jeder Rahmen ist eine Tür, durch die Zombies kommen. Sitzt einer schief, zeig auf einen Griff, halt den Trigger gedrückt und zieh ihn zurecht. Fehlt eine Tür, sieh die Wand an und drück ADD DOOR. Alles richtig? Dann drück A oder DONE - START GAME.',
   },
   {
     title: 'Learn the moves',
     titleDe: 'Üb die Handgriffe',
-    text: 'Draw, shoot, reload, swing the bat, shop. Nobody attacks you yet, so take your time.',
-    textDe: 'Ziehen, schießen, nachladen, zuschlagen, einkaufen. Noch greift dich niemand an, also lass dir Zeit.',
+    text: 'Draw, shoot, reload, swing the bat, check your health, heal, shop. Nobody attacks you yet, so take your time.',
+    textDe: 'Ziehen, schießen, nachladen, zuschlagen, Leben prüfen, heilen, einkaufen. Noch greift dich niemand an, also lass dir Zeit.',
   },
   {
     title: 'Two zombies and a boss',
@@ -66,8 +66,8 @@ export const realityBreachSteps: StartText[] = [
   {
     title: 'Now for real',
     titleDe: 'Jetzt wird es ernst',
-    text: 'The shop opens, then wave 1 begins. From your next game on, you choose in the overview: RESCUE (ten waves until help arrives) or ENDLESS (until they get you).',
-    textDe: 'Der Shop öffnet, dann beginnt Welle 1. Ab dem nächsten Spiel wählst du in der Übersicht selbst: RESCUE (zehn Wellen, dann kommt Hilfe) oder ENDLESS (bis sie dich kriegen).',
+    text: 'The shop opens, then wave 1 begins. From your next game on, you choose under OBJECTIVE in the lobby: RESCUE (ten waves until help arrives) or ENDLESS (until they get you).',
+    textDe: 'Der Shop öffnet, dann beginnt Welle 1. Ab dem nächsten Spiel wählst du in der Lobby unter OBJECTIVE selbst: RESCUE (zehn Wellen, dann kommt Hilfe) oder ENDLESS (bis sie dich kriegen).',
   },
 ];
 
@@ -75,8 +75,8 @@ export const riftSteps: StartText[] = [
   {
     title: 'Pick a wall',
     titleDe: 'Such dir eine Wand aus',
-    text: 'In the menu, go to RIFT, press PLAY, then PLAY SOLO. Point at a free wall and pull the trigger: the portal tears it open. With the stick you move it nearer or further away.',
-    textDe: 'Geh im Menü zu RIFT, drück PLAY und dann PLAY SOLO. Zeig auf eine freie Wand und drück den Trigger: Dort reißt das Portal auf. Mit dem Stick schiebst du es näher heran oder weiter weg.',
+    text: 'In the main menu, press PLAY on the RIFT card, then PLAY under SOLO. In the lobby, press START RIFT. Point at a free wall and pull the trigger: the portal tears it open. With the stick you move it nearer or further away.',
+    textDe: 'Drück im Hauptmenü auf der Karte RIFT auf PLAY und dann unter SOLO auf PLAY. In der Lobby drückst du START RIFT. Zeig auf eine freie Wand und drück den Trigger: Dort reißt das Portal auf. Mit dem Stick schiebst du es näher heran oder weiter weg.',
   },
   {
     title: 'Start shooting',
@@ -145,8 +145,8 @@ export const startMoves: (StartText & { image: string })[] = [
     image: 'pain-pills',
     title: 'Heal',
     titleDe: 'Heilen',
-    text: 'Grab the pain pills from the right side of your chest and hold them to your mouth. That brings back half your health.',
-    textDe: 'Greif dir die Schmerztabletten rechts von der Brust und halt sie an den Mund. Das bringt dir die Hälfte deiner Gesundheit zurück.',
+    text: 'Hold Y on your left controller: the red bar is your health. Grab the pain pills from your chest and hold them to your mouth. One pill brings back half your health.',
+    textDe: 'Halt Y am linken Controller gedrückt: Der rote Balken ist dein Leben. Greif dir die Schmerztabletten von der Brust und halt sie an den Mund. Eine Tablette bringt dir die Hälfte deines Lebens zurück.',
   },
 ];
 
@@ -172,15 +172,16 @@ export const startTips: StartText[] = [
   {
     title: 'Save up for the Armory',
     titleDe: 'Spar fürs Arsenal',
-    text: 'What you buy in the shop lasts for this run. What you unlock in the ARMORY is yours for good.',
-    textDe: 'Was du im Shop kaufst, hast du nur für diesen Lauf. Was du im ARMORY freischaltest, gehört dir für immer.',
+    text: 'What you buy in the shop lasts for this run. What you unlock in the ARMORY is yours for good. You find the ARMORY in the main menu, in the lobby and in the shop.',
+    textDe: 'Was du im Shop kaufst, hast du nur für diesen Lauf. Was du im ARMORY freischaltest, gehört dir für immer. Das ARMORY findest du im Hauptmenü, in der Lobby und im Shop.',
   },
 ];
 
-/** `path`: where to find it in the game's SETTINGS (labels as in the game). */
+/** `path`: where to find it in the game's SETTINGS (tab → setting, labels as in the game). */
 export const startSettings: { wish: string; wishDe: string; path: string }[] = [
   { wish: 'I am left-handed', wishDe: 'Ich bin Linkshänder', path: 'CONTROLS → HANDEDNESS' },
   { wish: 'I miss the pistol when I reach for it', wishDe: 'Ich greife an der Pistole vorbei', path: 'CONTROLS → RIGHT HIP HEIGHT / FORWARD' },
+  { wish: 'I miss the magazines or pills on my chest', wishDe: 'Ich greife an Magazinen oder Tabletten vorbei', path: 'GAME → CHEST HEIGHT / DISTANCE' },
   { wish: 'I do not want to keep holding the grip button', wishDe: 'Ich will den Grip nicht dauernd halten', path: 'CONTROLS → GRIP' },
   { wish: 'I want to see ammo and health all the time', wishDe: 'Ich will Munition und Leben immer sehen', path: 'DISPLAY → HUD' },
   { wish: 'I want less blood', wishDe: 'Ich will weniger Blut', path: 'GAME → GORE' },
@@ -204,19 +205,25 @@ export const startHelp: StartText[] = [
   {
     title: 'The game shows the wrong room.',
     titleDe: 'Das Spiel zeigt den falschen Raum.',
-    text: 'Press NEXT ROOM until you see the one you are standing in. If it is not there, scan it with SCAN ROOM.',
-    textDe: 'Drück NEXT ROOM, bis der Raum erscheint, in dem du stehst. Ist er nicht dabei, scanne ihn mit SCAN ROOM.',
+    text: 'It says that you are not in the room that was scanned. Go to the scanned room, or open ROOM SETUP and scan the room you are in with SCAN ROOM.',
+    textDe: 'Dann steht dort, dass du nicht in dem Raum bist, der gescannt wurde. Geh in den gescannten Raum, oder öffne ROOM SETUP und scanne mit SCAN ROOM den Raum, in dem du stehst.',
   },
   {
     title: 'The game cannot see my room.',
     titleDe: 'Das Spiel sieht meinen Raum nicht.',
-    text: 'It needs your permission. Press ALLOW ACCESS. If that does not help, allow spatial data for the game in your headset’s privacy settings, then press CHECK AGAIN.',
-    textDe: 'Dafür braucht es deine Erlaubnis. Drück ALLOW ACCESS. Hilft das nicht, erlaub dem Spiel in den Datenschutz-Einstellungen deines Headsets den Zugriff auf räumliche Daten (Spatial data) und drück dann CHECK AGAIN.',
+    text: 'It needs your permission. On the REALITY BREACH page, open ROOM SETUP and press ALLOW ACCESS. If that does not help, allow spatial data for the game in your headset’s privacy settings, then press CHECK AGAIN.',
+    textDe: 'Dafür braucht es deine Erlaubnis. Öffne auf der Seite REALITY BREACH den Dialog ROOM SETUP und drück ALLOW ACCESS. Hilft das nicht, erlaub dem Spiel in den Datenschutz-Einstellungen deines Headsets den Zugriff auf räumliche Daten (Spatial data) und drück dann CHECK AGAIN.',
+  },
+  {
+    title: 'A door frame is in the wrong place.',
+    titleDe: 'Ein Türrahmen sitzt an der falschen Stelle.',
+    text: 'Open ROOM SETUP and switch on DOOR SETUP. Before your next game you can then drag the frames into place. FORGET DOORS throws away the doors you placed and starts again from your room scan.',
+    textDe: 'Öffne ROOM SETUP und schalte DOOR SETUP ein. Vor deinem nächsten Spiel kannst du die Rahmen dann zurechtziehen. FORGET DOORS verwirft die Türen, die du gesetzt hast, und fängt wieder beim Raumscan an.',
   },
   {
     title: 'I skipped the training. Can I get it back?',
     titleDe: 'Ich habe das Training übersprungen. Wie komme ich wieder hin?',
-    text: 'Go to REALITY BREACH and press PLAY SOLO. In the overview, press the button with the run type until it says TRAINING.',
-    textDe: 'Geh zu REALITY BREACH und drück PLAY SOLO. In der Übersicht drückst du so oft auf die Schaltfläche mit der Spielart, bis dort TRAINING steht.',
+    text: 'Go to REALITY BREACH and press PLAY under SOLO. In the lobby, set OBJECTIVE to TRAINING and press START TRAINING.',
+    textDe: 'Geh zu REALITY BREACH und drück unter SOLO auf PLAY. Stell in der Lobby OBJECTIVE auf TRAINING und drück START TRAINING.',
   },
 ];
