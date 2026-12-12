@@ -21,7 +21,7 @@ const facts = [
   { label: 'Engine', value: 'Unity 6, Meta XR SDK' },
   { label: 'Website', value: 'zombierealitybreach.com' },
   { label: 'Press contact', value: CONTACT_EMAIL },
-  { label: 'Social', value: 'TikTok @zombierealitybreach · YouTube @ZombieRealityBreach' },
+  { label: 'Social', value: 'Discord discord.gg/dZtBMcYrxS · TikTok @zombierealitybreach · YouTube @ZombieRealityBreach' },
 ];
 
 const descriptions: { label: string; en: string }[] = [

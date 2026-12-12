@@ -115,6 +115,13 @@ const translations: Record<string, Record<Lang, string>> = {
   'footer.press': { en: 'Press', de: 'Presse' },
   'footer.contact': { en: 'Contact', de: 'Kontakt' },
   'footer.follow': { en: 'Follow us', de: 'Folge uns' },
+  'home.discord.kicker': { en: 'Community', de: 'Community' },
+  'home.discord.title': { en: 'Join us on Discord', de: 'Komm in unseren Discord' },
+  'home.discord.text': {
+    en: 'Meet other players, find people to play co-op with, and tell us what you want next. Our studio is there too, so you talk straight to the people who make the game.',
+    de: 'Lern andere Spieler kennen, such dir Leute fürs Koop und sag uns, was du dir als Nächstes wünschst. Wir als Studio sind auch da, du redest also direkt mit denen, die das Spiel machen.',
+  },
+  'home.discord.cta': { en: 'Join the Discord', de: 'Zum Discord' },
   'footer.about': { en: 'Zombie Reality Breach by KaMa Studios. Zombie survival in mixed reality for Meta Quest 3 and 3S. Out now in Early Access.', de: 'Zombie Reality Breach von KaMa Studios. Zombie-Survival in Mixed Reality für Meta Quest 3 und 3S. Jetzt im Early Access.' },
   'modes.title': { en: 'Game Modes', de: 'Spielmodi' },
   'modes.diff': { en: 'Difficulty in Reality Breach', de: 'Schwierigkeit in Reality Breach' },

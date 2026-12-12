@@ -9,9 +9,13 @@ export const META_BETA_URL = 'https://www.meta.com/s/8lI8SshPw';
  *  BETA). Without a language in the path Meta picks the visitor's own store language. */
 export const META_URL = 'https://www.meta.com/experiences/zombie-reality-breach/25218570581111764/';
 
+/** Invite to the KaMa Studios Discord server (never expires; set up 2026-12-11). A plain link: no Discord widget, nothing loads from Discord. */
+export const DISCORD_URL = 'https://discord.gg/dZtBMcYrxS';
+
 /** The game's social media profiles (account address social@zombierealitybreach.com, created 2026-10-21). Plain links, no embeds.
  * The Instagram profile was deactivated by Instagram on 2026-11-23, so its link is gone from the site. */
 export const SOCIAL_LINKS = [
+  { id: 'discord', label: 'Discord', url: DISCORD_URL },
   { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@zombierealitybreach' },
   { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@ZombieRealityBreach' },
 ] as const;

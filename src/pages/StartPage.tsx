@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, DoorOpen, Flame, Headset, Maximize, Settings, Skull, Users, Wallet, Wifi } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { CONTACT_EMAIL, META_URL, keyArtThemes } from '@/lib/site';
+import { CONTACT_EMAIL, DISCORD_URL, META_URL, keyArtThemes } from '@/lib/site';
 import SteelCard from '@/components/SteelCard';
 import HazardDivider from '@/components/HazardDivider';
 import KeyArt from '@/components/KeyArt';
@@ -235,6 +235,8 @@ export default function StartPage() {
           {de
             ? 'Das Training spielt jeder für sich. Macht es am besten alle einmal, bevor ihr zusammen loslegt.'
             : 'The training is for one player at a time. It is best if each of you plays it once before you team up.'}
+          {de ? ' Noch keine Mitspieler? Such dir welche in unserem ' : ' Nobody to play with yet? Find people in our '}
+          <a href={DISCORD_URL} data-track="discord_start" target="_blank" rel="noopener noreferrer" className="underline hover:text-bone">Discord</a>.
         </p>
       </section>
 
@@ -276,6 +278,8 @@ export default function StartPage() {
           <Link to="/faq" className="underline hover:text-bone">{de ? 'häufigen Fragen' : 'FAQ'}</Link>
           {de ? ' oder schreib uns: ' : ' or write to us: '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-bone break-all">{CONTACT_EMAIL}</a>
+          {de ? '. Oder frag in unserem ' : '. Or ask in our '}
+          <a href={DISCORD_URL} data-track="discord_help" target="_blank" rel="noopener noreferrer" className="underline hover:text-bone">Discord</a>.
         </p>
       </section>
 
