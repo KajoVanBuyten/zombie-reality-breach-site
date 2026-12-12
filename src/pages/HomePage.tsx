@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import Trailer, { type TrailerHandle } from '@/components/Trailer';
 import { Play, Crosshair, Hand, Users, ArrowRight, Skull, Gift, ScanLine } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { META_URL, keyArtThemes } from '@/lib/site';
+import { DISCORD_URL, META_URL, keyArtThemes } from '@/lib/site';
+import { DiscordIcon } from '@/components/SocialLinks';
 import KeyArt from '@/components/KeyArt';
 import SteelCard from '@/components/SteelCard';
 import HazardDivider from '@/components/HazardDivider';
@@ -240,6 +241,25 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <HazardDivider />
+
+      {/* DISCORD */}
+      <section className="py-20 lg:py-28 max-w-4xl mx-auto px-4 lg:px-8 text-center">
+        <span className="kicker text-xs font-heading uppercase tracking-widest text-blood">{t('home.discord.kicker')}</span>
+        <h2 className="section-title text-center font-heading text-2xl lg:text-4xl uppercase text-bone mt-2 mb-4">{t('home.discord.title')}</h2>
+        <p className="text-sm lg:text-base text-bone-muted font-body font-light leading-relaxed mb-8">{t('home.discord.text')}</p>
+        <a
+          href={DISCORD_URL}
+          data-track="discord_home"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-8 py-3.5 border border-bone/40 hover:border-ember text-bone hover:text-ember font-heading uppercase tracking-wider text-sm transition-colors"
+        >
+          <DiscordIcon className="w-5 h-5" />
+          {t('home.discord.cta')}
+        </a>
       </section>
 
       <HazardDivider />
