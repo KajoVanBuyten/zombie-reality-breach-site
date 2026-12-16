@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/lib/i18n';
-import { analyticsChoice, analyticsEnabled, clearAnalyticsState, flush, privacySignal, setAnalyticsChoice, track } from '@/lib/analytics';
+import { analyticsChoice, analyticsEnabled, clearAnalyticsState, flush, privacySignal, setAnalyticsChoice, syncGoogleConsent, track } from '@/lib/analytics';
 import { META_BETA_URL, META_URL } from '@/lib/site';
 
 export default function Analytics() {
@@ -19,6 +19,7 @@ export default function Analytics() {
     window.addEventListener('zrb:consent', changed); window.addEventListener('zrb:privacy', settings); window.addEventListener('storage', storage);
     return () => { window.removeEventListener('zrb:consent', changed); window.removeEventListener('zrb:privacy', settings); window.removeEventListener('storage', storage); };
   }, []);
+  useEffect(() => { syncGoogleConsent(); }, [pathname, revision]);
   useEffect(() => {
     if (pathname.startsWith('/tracking') || !analyticsEnabled()) return;
     const pageKey = pathname + ':' + revision;
@@ -82,12 +83,13 @@ export default function Analytics() {
     {visible && <section aria-label={de ? 'Optionale Website-Analyse' : 'Optional website analytics'} className="fixed bottom-0 inset-x-0 z-50 border-t border-bone/30 bg-bg p-5 text-bone shadow-2xl">
       <div className="max-w-5xl mx-auto flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex-1 text-sm"><h2 className="font-heading text-lg mb-2">{de ? 'Hilfst du uns, das Spiel zu verbessern?' : 'Help us improve the game?'}</h2>
-          <p>{de ? 'Mit deiner Zustimmung messen wir Besuche, Kampagnenquellen, Trailer-Nutzung und Klicks zur Store-Seite. Keine Werbepixel und kein Fingerprinting. Ohne Zustimmung bleibt die Website vollständig nutzbar.' : 'With your consent we measure visits, campaign sources, trailer engagement and clicks to the store page. No advertising pixels or fingerprinting. The website works fully without consent.'}</p>
+          <p>{de ? 'Mit deiner Zustimmung messen wir Besuche, Kampagnenquellen, Trailer-Nutzung und Klicks zur Store-Seite, mit unserer eigenen Messung und mit Google Analytics (Google setzt dafür Cookies; eine Übermittlung in die USA ist möglich). „Alles erlauben“ schaltet zusätzlich Googles Werbe- und Profilfunktionen ein (Google Signals: Alter, Geschlecht, Interessen und Besuche über mehrere Geräte, wenn du bei Google angemeldet bist). Ohne Zustimmung lädt nichts von Google, und die Website bleibt vollständig nutzbar.' : 'With your consent we measure visits, campaign sources, trailer engagement and clicks to the store page, with our own measurement and with Google Analytics (Google sets cookies for this; data may be transferred to the USA). “Allow all” also switches on Google’s advertising and profile features (Google Signals: age, gender, interests and visits across devices if you are signed in to Google). Without consent nothing from Google loads, and the website works fully.'}</p>
           <Link className="underline inline-block mt-2" to="/datenschutz">{de ? 'Details und Speicherdauer' : 'Details and retention'}</Link>
           {privacySignal() && <p className="mt-2">{de ? 'Dein Browser widerspricht dem Tracking (DNT/GPC). Die Analyse bleibt aus.' : 'Your browser opts out (DNT/GPC). Analytics stays disabled.'}</p>}
         </div>
         <div className="flex flex-wrap gap-3"><button className="border border-bone px-4 py-3 text-sm" onClick={() => { setAnalyticsChoice('declined'); open(false); }}>{de ? 'Ohne Analyse' : 'Without analytics'}</button>
-          {!privacySignal() && <button className="border border-bone px-4 py-3 text-sm" onClick={() => { setAnalyticsChoice('accepted'); open(false); }}>{de ? 'Analyse erlauben' : 'Allow analytics'}</button>}
+          {!privacySignal() && <button className="border border-bone px-4 py-3 text-sm" onClick={() => { setAnalyticsChoice('accepted'); open(false); }}>{de ? 'Nur Statistik' : 'Statistics only'}</button>}
+          {!privacySignal() && <button className="border border-bone px-4 py-3 text-sm" onClick={() => { setAnalyticsChoice('accepted', true); open(false); }}>{de ? 'Alles erlauben' : 'Allow all'}</button>}
           {settings && <button className="underline px-3" onClick={() => open(false)}>{de ? 'Schließen' : 'Close'}</button>}</div>
       </div>
     </section>}

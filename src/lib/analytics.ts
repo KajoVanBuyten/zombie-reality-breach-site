@@ -1,4 +1,5 @@
 import { CONSENT_VERSION, campaignSlug, pagePath, sourceFromReferrer, type AnalyticsEvent, type Attribution, type EventName } from '../../shared/analytics';
+import { googleEvent, syncGoogle } from './ga';
 
 const CHOICE = 'zrb.analytics.choice';
 const SESSION = 'zrb.analytics.session';
@@ -22,14 +23,22 @@ export function analyticsChoice(): Choice {
   return 'unset';
 }
 export function analyticsEnabled() { return !privacySignal() && analyticsChoice() === 'accepted' && !location.pathname.startsWith('/tracking'); }
+/** The second switch of the banner: advertising features and profiles (Google Signals). Only with analytics. */
+export function adsChoice() {
+  if (analyticsChoice() !== 'accepted') return false;
+  try { return JSON.parse(localStorage.getItem(CHOICE) || 'null')?.ads === true; } catch { return false; }
+}
+/** Google Analytics follows the stored choice. */
+export function syncGoogleConsent() { syncGoogle(analyticsEnabled(), analyticsEnabled() && adsChoice()); }
 export function clearAnalyticsState() {
   generation++;
   queue = []; session = null; creating = null;
   try { sessionStorage.removeItem(SESSION); } catch { /* Blocked storage. */ }
 }
-export function setAnalyticsChoice(choice: Exclude<Choice, 'unset'>) {
+export function setAnalyticsChoice(choice: Exclude<Choice, 'unset'>, ads = false) {
   clearAnalyticsState();
-  try { localStorage.setItem(CHOICE, JSON.stringify({ version: CONSENT_VERSION, at: Date.now(), choice })); } catch { /* No consent persistence: no analytics. */ }
+  try { localStorage.setItem(CHOICE, JSON.stringify({ version: CONSENT_VERSION, at: Date.now(), choice, ads: choice === 'accepted' && ads })); } catch { /* No consent persistence: no analytics. */ }
+  syncGoogleConsent();
   window.dispatchEvent(new Event('zrb:consent'));
 }
 function uuid() { return crypto.randomUUID().replace(/-/g, ''); }
@@ -53,6 +62,8 @@ async function getSession(): Promise<Session | null> {
 }
 export function track(name: EventName, target = '', value = 0) {
   if (!analyticsEnabled() || document.visibilityState !== 'visible') return;
+  // Page views reach Google through its own history tracking; "scroll" is Google's name for its 90 % event.
+  if (name !== 'page_view') googleEvent(name === 'scroll' ? 'scroll_depth' : name, { placement: campaignSlug(target) || 'none', value, page: pagePath(location.pathname) });
   if (queue.length >= 30) return;
   queue.push({ id: uuid(), name, path: pagePath(location.pathname), target: campaignSlug(target), value, language: document.documentElement.lang === 'de' ? 'de' : 'en' });
   void flush();

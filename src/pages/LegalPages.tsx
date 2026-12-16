@@ -107,7 +107,7 @@ export function DatenschutzPage() {
               Browserkategorien, Sprache und das Land. Wir speichern in der Analyse keine IP-Adresse, vollständigen
               Referrer-URLs, URL-Abfrageparameter außerhalb der genannten Kampagnenkennungen, Namen, E-Mail-Adressen,
               Formulareingaben oder Fehlertexte. Bitte verwenden Sie in Kampagnenkennungen keine personenbezogenen Daten.
-              Es gibt keine Werbepixel, kein Fingerprinting und keinen Abgleich mit Meta-Konten oder Spielkennungen.
+              Es gibt kein Fingerprinting und keinen Abgleich mit Meta-Konten oder Spielkennungen.
               Ein Klick zur Store-Seite oder zum Beta-Zugang ist kein bestätigter Kauf, Beitritt oder Download.</p>
             <p>Ihre Auswahl wird im lokalen Browserspeicher für 180 Tage gespeichert. Nur nach Zustimmung wird eine
               zufällige Sitzungskennung im Sitzungsspeicher des Tabs abgelegt; nach 30 Minuten Inaktivität oder spätestens
@@ -119,6 +119,33 @@ export function DatenschutzPage() {
               weiteren Analyseereignisse gesendet; die lokale Analyse-Sitzungskennung wird entfernt. Der Widerruf berührt
               die Rechtmäßigkeit der bisherigen Verarbeitung nicht. DNT und Global Privacy Control des Browsers werden
               als Ablehnung respektiert. Ablehnungen und Werbeblocker führen zu Lücken in der Auswertung.</p>
+            <p><strong>Google Analytics.</strong> Mit derselben Einwilligung („Nur Statistik“ oder „Alles erlauben“) nutzen
+              wir zusätzlich Google Analytics 4, einen Dienst der Google Ireland Limited, Gordon House, Barrow Street,
+              Dublin 4, Irland („Google“). Vorher lädt die Website nichts von Google. Nach der Einwilligung lädt Ihr Browser
+              ein Skript von googletagmanager.com und sendet an Google: die aufgerufenen Seiten, Seitentitel und die
+              verweisende Seite, Klicks (auch auf externe Links und Downloads), Scrolltiefe, Video-Wiedergabe, Verweildauer
+              und Sitzungen, die oben genannten Ereignisse, Kampagnenkennungen, Spracheinstellung, Bildschirmauflösung,
+              Gerätetyp, Betriebssystem, Browser sowie Ihre IP-Adresse. Google leitet aus der IP-Adresse den ungefähren
+              Standort (Land, Region, Stadt) ab und speichert die IP-Adresse nach eigenen Angaben nicht. Dafür setzt Google
+              die Cookies „_ga“ und „_ga_W1LPPDNKST“ mit einer zufälligen Kennung Ihres Browsers (Laufzeit bis zu zwei
+              Jahre). Google verarbeitet die Daten als unser Auftragsverarbeiter (Art. 28 DSGVO); wir haben mit Google die
+              Datenverarbeitungsbedingungen für Google Analytics abgeschlossen. Eine Übermittlung an die Google LLC in die
+              USA ist möglich; sie erfolgt auf Grundlage des EU-US Data Privacy Framework (Art. 45 DSGVO), dem Google
+              beigetreten ist. Google Analytics speichert die Ereignisdaten 14 Monate; danach werden sie gelöscht.</p>
+            <p><strong>Werbe- und Profilfunktionen (Google Signals).</strong> Nur wenn Sie „Alles erlauben“ wählen,
+              schalten wir zusätzlich Googles Werbefunktionen ein. Sind Sie bei Google angemeldet und haben personalisierte
+              Werbung in Ihrem Google-Konto erlaubt, verknüpft Google die Besuche mit Ihrem Google-Konto. Dadurch erhalten
+              wir zusammengefasste Berichte über Alter, Geschlecht und Interessen unserer Besucher und über Besuche mit
+              mehreren Geräten; einzelne Personen sehen wir dabei nicht. Google verwendet diese Daten nach Ihren Einstellungen
+              im Google-Konto auch für eigene Zwecke, etwa für personalisierte Werbung; dafür gilt die Datenschutzerklärung
+              von Google (<ExtLink href="https://policies.google.com/privacy">policies.google.com/privacy</ExtLink>). Bei
+              „Nur Statistik“ bleiben diese Funktionen aus.</p>
+            <p>Rechtsgrundlagen für Google Analytics und Google Signals sind Ihre Einwilligung nach Art. 6 Abs. 1 lit. a
+              DSGVO und § 25 Abs. 1 TDDDG. Sie können sie jederzeit über „Datenschutz-Einstellungen“ widerrufen oder ändern;
+              danach sendet die Website nichts mehr an Google und löscht die Google-Cookies. Zusätzlich können Sie Google
+              Analytics mit dem Browser-Add-on von Google deaktivieren
+              (<ExtLink href="https://tools.google.com/dlpage/gaoptout">tools.google.com/dlpage/gaoptout</ExtLink>) und die
+              Verknüpfung mit Ihrem Google-Konto unter <ExtLink href="https://myadcenter.google.com">myadcenter.google.com</ExtLink> abschalten.</p>
           </Section>
 
           <Section title="5. Schriftarten">
@@ -178,7 +205,7 @@ export function DatenschutzPage() {
             </p>
           </Section>
 
-          <p className="text-xs text-bone-muted/60">Stand: Dezember 2026</p>
+          <p className="text-xs text-bone-muted/60">Stand: 16. Dezember 2026 (Google Analytics und Google Signals ergänzt)</p>
         </div>
       </section>
     </div>
