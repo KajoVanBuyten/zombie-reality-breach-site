@@ -91,20 +91,22 @@ interface Totals {
 
 async function totals(env: Env): Promise<Totals> {
   const db = env.DB!;
-  const [online, players, rounds, settings] = await db.batch([
+  // Never count live_players or live_rounds here: D1 bills every row it goes through, and this runs all day. The totals
+  // are kept by the triggers of migration 0004; who is playing now is a short range of the last_seen index.
+  const [online, counted, settings] = await db.batch([
     db.prepare('SELECT COUNT(*) AS n FROM live_players WHERE last_seen >= ?').bind(Date.now() - ONLINE_MS),
-    db.prepare('SELECT COUNT(*) AS n FROM live_players'),
-    db.prepare("SELECT SUM(CASE WHEN role <> 'guest' THEN 1 ELSE 0 END) AS n, COALESCE(SUM(kills), 0) AS k FROM live_rounds"),
+    db.prepare("SELECT key, value FROM live_totals WHERE key IN ('players', 'rounds', 'zombies')"),
     db.prepare("SELECT key, value FROM live_settings WHERE key IN ('players_base', 'rounds_base', 'zombies_base')"),
   ]);
-  const first = (r: { results?: unknown[] }) => (r.results?.[0] ?? {}) as Record<string, number | null>;
-  const base: Record<string, number> = {};
-  for (const row of (settings.results ?? []) as { key: string; value: number }[]) base[row.key] = row.value;
+  const values = (r: { results?: unknown[] }) =>
+    Object.fromEntries(((r.results ?? []) as { key: string; value: number }[]).map((row) => [row.key, row.value])) as Record<string, number | undefined>;
+  const total = values(counted);
+  const base = values(settings);
   return {
-    online: first(online).n ?? 0,
-    players: (first(players).n ?? 0) + (base.players_base ?? 0),
-    rounds: (first(rounds).n ?? 0) + (base.rounds_base ?? 0),
-    zombies: (first(rounds).k ?? 0) + (base.zombies_base ?? 0),
+    online: (online.results?.[0] as { n: number } | undefined)?.n ?? 0,
+    players: (total.players ?? 0) + (base.players_base ?? 0),
+    rounds: (total.rounds ?? 0) + (base.rounds_base ?? 0),
+    zombies: (total.zombies ?? 0) + (base.zombies_base ?? 0),
   };
 }
 
